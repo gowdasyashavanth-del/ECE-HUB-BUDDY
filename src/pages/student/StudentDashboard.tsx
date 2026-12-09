@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabaseClient";
 import { useAuth } from "../../contexts/AuthContext";
-import { PageHeader } from "../../components/ui/PageHeader";
 import { StatCard } from "../../components/ui/StatCard";
 import { LoadingState } from "../../components/ui/LoadingState";
 import { ErrorState } from "../../components/ui/ErrorState";
@@ -302,51 +301,75 @@ export function StudentDashboard() {
   const markByAssessment = new Map(iaMarks.map((m) => [m.ia_assessment_id, m.marks_obtained]));
   const subjectsWithIa = (subjects ?? []).filter((s) => assessments.some((a) => a.subject_id === s.id));
 
+  const quickNav = [
+    { to: "/student/study", label: "Study" },
+    { to: "/student/smart-study", label: "Smart Study" },
+    { to: "/student/timetable", label: "Timetable" },
+    { to: "/student/tests", label: "Tests" },
+    { to: "/student/notes", label: "Notes" },
+    { to: "/student/formulas", label: "Formulas" },
+  ];
+
   return (
-    <div>
-      <PageHeader title={`Welcome, ${profile.full_name || profile.email} 👋`} subtitle="Your semester at a glance." />
-
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard label="XP" value={profile.xp} />
-        <StatCard label="Streak" value={`${profile.streak} days`} />
-        <StatCard label="Subjects" value={subjects?.length ?? "—"} />
-        <StatCard label="Attendance" value={attendancePct !== null ? `${attendancePct}%` : "—"} />
-      </div>
-
-      {(achievements.length > 0 || recentResults.length > 0) && (
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {achievements.length > 0 && (
-            <div>
-              <p className="mb-2 font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Achievements</p>
-              <div className="flex flex-wrap gap-2">
-                {achievements.map((a, i) => (
-                  <span key={i} className="rounded-full bg-copper-light px-3 py-1.5 text-xs font-medium text-copper-dark">
-                    {a.icon ?? "🏆"} {a.name}
-                  </span>
-                ))}
-              </div>
+    <div className="space-y-4 pb-6">
+      {/* ── Command Hero & Quick Navigation ── */}
+      <section className="glass-surface rounded-2xl p-4 sm:p-5" aria-label="Student overview">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+                <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+                Student Portal
+              </span>
+              {profile.usn && (
+                <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-inkmuted">
+                  {profile.usn}
+                </span>
+              )}
             </div>
-          )}
-          {recentResults.length > 0 && (
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Recent Results</p>
-                <Link to="/student/results" className="text-xs font-medium text-copper-dark hover:underline">
-                  View All Results →
-                </Link>
-              </div>
-              <div className="space-y-1.5">
-                {recentResults.map((r, i) => (
-                  <div key={i} className="flex items-center justify-between rounded-md border border-line bg-panel px-3 py-1.5 text-sm">
-                    <span className="text-ink">{r.test_title}</span>
-                    <span className="font-mono text-xs text-inkmuted">{r.score}/{r.total}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+            <h1 className="mt-2 break-words font-display text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">
+              Welcome, {profile.full_name || profile.email}
+            </h1>
+            {context ? (
+              <p className="mt-1 font-mono text-xs text-inkmuted">
+                {context.program_name} · {context.regulation_name} · {context.academic_year_name} · Sem{" "}
+                {context.semester_number} · Sec {context.section_name}
+              </p>
+            ) : (
+              <p className="mt-1 text-sm text-inkmuted">Your semester telemetry at a glance.</p>
+            )}
+          </div>
+
+          <nav className="flex flex-wrap gap-1.5" aria-label="Quick navigation">
+            {quickNav.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="inline-flex min-h-[36px] items-center rounded-xl border border-line bg-paper/70 px-3 py-1.5 font-body text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-      )}
+      </section>
+
+      {/* ── KPI Telemetry Strip ── */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Key metrics">
+        <StatCard label="XP" value={profile.xp} accent="copper" />
+        <StatCard label="Streak" value={`${profile.streak} ${profile.streak === 1 ? "day" : "days"}`} accent="copper" />
+        <StatCard label="Subjects" value={subjects?.length ?? "—"} />
+        <StatCard
+          label="Attendance"
+          value={attendancePct !== null ? `${attendancePct}%` : "—"}
+          accent="trace"
+          hint={
+            attendance && attendance.length > 0
+              ? `${attendance.length} ${attendance.length === 1 ? "session" : "sessions"} logged`
+              : undefined
+          }
+        />
+      </section>
 
       {error && <ErrorState message={error} onRetry={() => window.location.reload()} />}
 
@@ -360,150 +383,253 @@ export function StudentDashboard() {
       )}
 
       {!error && context && (
-        <>
-          <div className="mb-6 rounded-lg border border-line bg-panel px-4 py-3">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-inkmuted">Academic context</p>
-            <p className="mt-1 font-body text-sm text-ink">
-              {context.program_name} · {context.regulation_name} · {context.academic_year_name} · Semester{" "}
-              {context.semester_number} · Section {context.section_name}
-            </p>
-          </div>
-
-          <SmartStudyEntryCard />
-
-          <StudyCard />
-
-          {/* ── Upcoming academic events (live from planner_events) ── */}
-          <UpcomingWidget limit={5} />
-
-          {/* ── Today's timetable ── */}
-          <div className="mb-8">
-            <div className="mb-2 flex items-center justify-between">
-              <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">
-                Today's Classes ({DAY_SHORT[todayDayOfWeek()]})
-              </p>
-              <Link to="/student/timetable" className="text-xs font-medium text-copper-dark hover:underline">Full Timetable →</Link>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* ── Primary Learning & Subject Column ── */}
+          <div className="space-y-4 lg:col-span-8">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <SmartStudyEntryCard />
+              <StudyCard />
             </div>
-            {todayEntries === null ? (
-              <LoadingState label="Loading today's classes…" />
-            ) : visibleTodayEntries.length === 0 ? (
-              <EmptyState title="No classes scheduled for today." message="" />
-            ) : (
-              <div className="space-y-1.5">
-                {visibleTodayEntries.map((e) => {
-                  const subject = subjects?.find((s) => s.id === e.subject_id);
-                  return (
-                    <div key={e.id} className="flex items-center justify-between rounded-md border border-line bg-panel px-3 py-2 text-sm">
-                      <span className="font-mono text-xs text-inkmuted">{formatTimeRange12(e.start_time, e.end_time)}</span>
-                      <span className="text-ink">{e.block_type === "break" ? (e.label || "Break") : (subject?.name ?? e.label ?? "—")}</span>
-                      <span className="text-xs text-inkmuted">{e.room ?? ""}</span>
-                    </div>
-                  );
-                })}
+
+            {/* ── My Subjects ── */}
+            <section className="glass-surface rounded-2xl p-4" aria-label="My Subjects">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                  My Subjects
+                </p>
+                {subjects !== null && (
+                  <span className="rounded-full border border-line bg-paper/70 px-2 py-0.5 font-mono text-[10px] text-inkmuted">
+                    {subjects.length} enrolled
+                  </span>
+                )}
               </div>
+
+              {subjects === null && <LoadingState label="Loading subjects…" />}
+
+              {subjects !== null && subjects.length === 0 && (
+                <EmptyState
+                  title="No subjects added for this semester yet"
+                  message="Your teachers or admin haven't added subjects for this semester yet. Check back soon."
+                />
+              )}
+
+              {subjects !== null && subjects.length > 0 && (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {subjects.map((s) => {
+                    const pct = subjectProgress?.[s.id];
+                    return (
+                      <div
+                        key={s.id}
+                        className="flex flex-col justify-between rounded-xl border border-line/85 bg-paper/60 p-3.5 transition-colors hover:border-copper/60"
+                      >
+                        <Link to={`/student/subjects/${s.id}`} className="block min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-body text-sm font-semibold text-ink">{s.name}</p>
+                            {pct !== undefined && (
+                              <span className="shrink-0 rounded-full border border-trace/30 bg-trace-light/80 px-2 py-0.5 font-mono text-[10px] font-medium text-trace-dark">
+                                {pct}%
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 font-mono text-[11px] text-inkmuted">
+                            {s.code ?? "No code"} {s.credits ? `· ${s.credits} cr` : ""}
+                          </p>
+                          {subjectTeachers[s.id] && (
+                            <p className="mt-1 truncate text-xs text-inkmuted">{subjectTeachers[s.id]}</p>
+                          )}
+                          {pct !== undefined && (
+                            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-panel">
+                              <div
+                                className="h-full rounded-full bg-trace"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          )}
+                        </Link>
+                        <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2">
+                          <Link
+                            to={`/student/subjects/${s.id}`}
+                            className="text-xs font-medium text-inkmuted hover:text-ink"
+                          >
+                            Details
+                          </Link>
+                          <Link
+                            to={studyUrl({ subject: s.id })}
+                            className="text-xs font-medium text-copper-dark hover:underline"
+                          >
+                            Study →
+                          </Link>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {/* ── IA Summary ── */}
+            {subjectsWithIa.length > 0 && (
+              <section className="glass-surface rounded-2xl p-4" aria-label="Internal Assessment">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                    Internal Assessment
+                  </p>
+                  <Link to="/student/ia" className="text-xs font-medium text-copper-dark hover:underline">
+                    View All IA →
+                  </Link>
+                </div>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {subjectsWithIa.map((s) => {
+                    const subjAssessments = assessments
+                      .filter((a) => a.subject_id === s.id)
+                      .sort((a, b) => a.ia_number - b.ia_number);
+                    return (
+                      <div key={s.id} className="rounded-xl border border-line/80 bg-paper/60 px-3.5 py-2.5 text-sm">
+                        <p className="truncate font-medium text-ink">{s.name}</p>
+                        <div className="mt-1.5 flex flex-wrap gap-2">
+                          {subjAssessments.map((a) => {
+                            const mark = markByAssessment.get(a.id);
+                            return (
+                              <span
+                                key={a.id}
+                                className="rounded-md border border-line/70 bg-panel/70 px-2 py-0.5 font-mono text-[11px] text-inkmuted"
+                              >
+                                IA{a.ia_number}: {mark !== undefined ? `${mark}/${a.max_marks}` : "pending"}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             )}
           </div>
 
-          {/* ── IA summary ── */}
-          {subjectsWithIa.length > 0 && (
-            <div className="mb-8">
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Internal Assessment</p>
-                <Link to="/student/ia" className="text-xs font-medium text-copper-dark hover:underline">View All IA →</Link>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {subjectsWithIa.map((s) => {
-                  const subjAssessments = assessments.filter((a) => a.subject_id === s.id).sort((a, b) => a.ia_number - b.ia_number);
-                  return (
-                    <div key={s.id} className="rounded-md border border-line bg-panel px-3 py-2 text-sm">
-                      <p className="font-medium text-ink">{s.name}</p>
-                      <div className="mt-1 flex flex-wrap gap-3">
-                        {subjAssessments.map((a) => {
-                          const mark = markByAssessment.get(a.id);
-                          return (
-                            <span key={a.id} className="text-xs text-inkmuted">
-                              IA{a.ia_number}: {mark !== undefined ? `${mark}/${a.max_marks}` : "not entered"}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* ── Announcements ── */}
-          {announcements !== null && announcements.length > 0 && (
-            <div className="mb-8">
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Announcements</p>
-                <Link to="/student/announcements" className="text-xs font-medium text-copper-dark hover:underline">View All →</Link>
-              </div>
-              <div className="space-y-1.5">
-                {announcements.map((a) => (
-                  <div key={a.id} className="flex items-center justify-between rounded-md border border-line bg-panel px-3 py-2 text-sm">
-                    <span className="text-ink">{a.title}</span>
-                    <span className="font-mono text-[10px] text-inkmuted">{new Date(a.created_at).toLocaleDateString()}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <p className="mb-3 font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">
-            My Subjects
-          </p>
-
-          {subjects === null && <LoadingState label="Loading subjects…" />}
-
-          {subjects !== null && subjects.length === 0 && (
-            <EmptyState
-              title="No subjects added for this semester yet"
-              message="Your teachers or admin haven't added subjects for this semester yet. Check back soon."
-            />
-          )}
-
-          {subjects !== null && subjects.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {subjects.map((s) => (
-                <div key={s.id} className="rounded-lg border border-line bg-panel hover:border-copper">
-                <Link
-                  to={`/student/subjects/${s.id}`}
-                  className="block px-4 pb-1 pt-3"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-body text-sm font-medium text-ink">{s.name}</p>
-                    {subjectProgress && subjectProgress[s.id] !== undefined && (
-                      <span className="shrink-0 rounded-full bg-trace-light px-2 py-0.5 font-mono text-[10px] text-trace-dark">
-                        {subjectProgress[s.id]}% content
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 font-mono text-xs text-inkmuted">
-                    {s.code ?? "No code"} {s.credits ? `· ${s.credits} credits` : ""}
-                  </p>
-                  {subjectTeachers[s.id] && (
-                    <p className="mt-1 text-xs text-inkmuted">{subjectTeachers[s.id]}</p>
-                  )}
-                  {subjectProgress && subjectProgress[s.id] !== undefined && (
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-paper">
-                      <div
-                        className="h-full rounded-full bg-trace"
-                        style={{ width: `${subjectProgress[s.id]}%` }}
-                      />
-                    </div>
-                  )}
+          {/* ── Right Telemetry Rail ── */}
+          <div className="space-y-4 lg:col-span-4">
+            {/* ── Today's Timetable ── */}
+            <section className="glass-card rounded-2xl p-4" aria-label="Today's classes">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                  Today ({DAY_SHORT[todayDayOfWeek()]})
+                </p>
+                <Link to="/student/timetable" className="text-xs font-medium text-copper-dark hover:underline">
+                  Full Timetable →
                 </Link>
-                <div className="px-4 pb-3">
-                  <Link to={studyUrl({ subject: s.id })} className="inline-block py-1 text-xs font-medium text-copper-dark hover:underline">Study →</Link>
+              </div>
+              {todayEntries === null ? (
+                <LoadingState label="Loading today's classes…" />
+              ) : visibleTodayEntries.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-line bg-paper/50 px-3 py-4 text-sm text-inkmuted">
+                  No classes scheduled for today.
                 </div>
+              ) : (
+                <div className="space-y-1.5">
+                  {visibleTodayEntries.map((e) => {
+                    const subject = subjects?.find((s) => s.id === e.subject_id);
+                    return (
+                      <div
+                        key={e.id}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3 py-2 text-sm"
+                      >
+                        <span className="shrink-0 font-mono text-[11px] text-inkmuted">
+                          {formatTimeRange12(e.start_time, e.end_time)}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate font-medium text-ink">
+                          {e.block_type === "break" ? (e.label || "Break") : (subject?.name ?? e.label ?? "—")}
+                        </span>
+                        {e.room && (
+                          <span className="shrink-0 rounded-md border border-line/70 bg-panel/70 px-1.5 py-0.5 font-mono text-[10px] text-inkmuted">
+                            {e.room}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-          )}
-        </>
+              )}
+            </section>
+
+            {/* ── Upcoming Academic Events ── */}
+            <UpcomingWidget limit={5} />
+
+            {/* ── Announcements ── */}
+            {announcements !== null && announcements.length > 0 && (
+              <section className="glass-card rounded-2xl p-4" aria-label="Announcements">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                    Announcements
+                  </p>
+                  <Link to="/student/announcements" className="text-xs font-medium text-copper-dark hover:underline">
+                    View All →
+                  </Link>
+                </div>
+                <div className="space-y-1.5">
+                  {announcements.map((a) => (
+                    <Link
+                      key={a.id}
+                      to="/student/announcements"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3 py-2 text-sm transition-colors hover:border-copper/60"
+                    >
+                      <span className="min-w-0 truncate text-ink">{a.title}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-inkmuted">
+                        {new Date(a.created_at).toLocaleDateString()}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* ── Recent Test Results ── */}
+            {recentResults.length > 0 && (
+              <section className="glass-card rounded-2xl p-4" aria-label="Recent Results">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                    Recent Results
+                  </p>
+                  <Link to="/student/results" className="text-xs font-medium text-copper-dark hover:underline">
+                    View All →
+                  </Link>
+                </div>
+                <div className="space-y-1.5">
+                  {recentResults.map((r, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3 py-2 text-sm"
+                    >
+                      <span className="min-w-0 truncate text-ink">{r.test_title}</span>
+                      <span className="shrink-0 font-mono text-xs font-medium text-copper-dark">
+                        {r.score}/{r.total}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* ── Achievements ── */}
+            {achievements.length > 0 && (
+              <section className="glass-card rounded-2xl p-4" aria-label="Achievements">
+                <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                  Achievements
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {achievements.map((a, i) => (
+                    <span
+                      key={i}
+                      className="rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-1 text-xs font-medium text-copper-dark"
+                    >
+                      {a.icon ?? "🏆"} {a.name}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

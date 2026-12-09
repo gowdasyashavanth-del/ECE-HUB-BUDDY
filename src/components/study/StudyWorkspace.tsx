@@ -196,43 +196,46 @@ export function StudyWorkspace({ topicId, focus }: { topicId: string; focus: Stu
   if (status === "error") return <ErrorState message={error ?? "Something went wrong."} onRetry={retry} />;
   if (status === "notfound" || !ctx) return <NotFound what="topic" />;
 
-  const btn = "inline-flex min-h-[44px] items-center justify-center rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
-  const linkBtn = "inline-flex min-h-[44px] items-center rounded-md border border-line px-3 py-2 text-sm text-ink hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
+  const btn = "inline-flex min-h-[44px] items-center justify-center rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+  const linkBtn = "inline-flex min-h-[44px] items-center rounded-xl border border-line bg-paper/70 px-3 py-2 text-sm text-ink transition-colors hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
 
   return (
-    <div>
-      <header className="mb-5">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-inkmuted"><span aria-hidden="true">📚</span> Study Mode</p>
-        <h1 className="break-words font-display text-2xl font-semibold text-ink">{ctx.topic_name}</h1>
-        <div className="flex flex-wrap items-center gap-x-2 text-sm text-inkmuted">
-          <Link to={studyUrl({ subject: ctx.subject_id })} className="inline-flex min-h-[44px] min-w-0 items-center break-words hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">{ctx.subject_name}</Link>
+    <div className="space-y-4 pb-6">
+      <header className="glass-surface rounded-2xl p-4 sm:p-5">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+          <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+          Study Mode
+        </span>
+        <h1 className="mt-2 break-words font-display text-2xl font-semibold tracking-tight text-ink sm:text-[26px]">{ctx.topic_name}</h1>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-inkmuted">
+          <Link to={studyUrl({ subject: ctx.subject_id })} className="inline-flex min-h-[36px] min-w-0 items-center break-words font-medium text-copper-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">{ctx.subject_name}</Link>
           <span aria-hidden="true">•</span>
           <span className="min-w-0 break-words">{ctx.unit_name}</span>
         </div>
         <div className="mt-3 max-w-md">
           <div className="mb-1 flex items-baseline justify-between text-xs text-inkmuted">
             <span>Academic progress (content completed in this topic)</span>
-            <span className="font-mono text-ink">{ctx.progress_pct}%</span>
+            <span className="font-mono font-semibold text-trace-dark">{ctx.progress_pct}%</span>
           </div>
           <ProgressBar pct={ctx.progress_pct} label="Academic progress for this topic" />
         </div>
       </header>
 
-      <TopicNav ctx={ctx} label="Topic navigation (top)" linkBtn={linkBtn} className="mb-4" />
+      <TopicNav ctx={ctx} label="Topic navigation (top)" linkBtn={linkBtn} />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
         {/* Checklist first on phones, right-hand rail on desktop */}
         <aside className="order-first lg:order-last">
-          <section className="rounded-lg border border-line bg-panel p-4 lg:sticky lg:top-4" aria-labelledby="study-checklist-title">
+          <section className="glass-card rounded-2xl p-4 lg:sticky lg:top-4" aria-labelledby="study-checklist-title">
             <h2 id="study-checklist-title" className="font-display text-base font-semibold text-ink">Study checklist</h2>
             <p className="mb-3 text-xs text-inkmuted">A guide for this session — separate from your academic progress. Only content and tests are tracked.</p>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {checklist.map((i) => (
                 <li key={i.key}>
-                  <button type="button" onClick={() => scrollTo(i.key)} className="flex w-full min-h-[44px] items-start gap-2.5 rounded-md px-1 text-left hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">
-                    <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${i.state === "done" ? "border-trace bg-trace-light text-trace-dark" : "border-line text-inkmuted"}`} aria-hidden="true">{ICON[i.state]}</span>
+                  <button type="button" onClick={() => scrollTo(i.key)} className="flex w-full min-h-[44px] items-start gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-paper/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">
+                    <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${i.state === "done" ? "border-trace bg-trace-light text-trace-dark" : "border-line bg-paper/70 text-inkmuted"}`} aria-hidden="true">{ICON[i.state]}</span>
                     <span className="min-w-0">
-                      <span className="block text-sm text-ink">{i.label}</span>
+                      <span className="block text-sm font-medium text-ink">{i.label}</span>
                       <span className="block text-xs text-inkmuted"><span className="sr-only">{STATE_WORD[i.state]}. </span>{i.detail}</span>
                     </span>
                   </button>
@@ -255,14 +258,14 @@ export function StudyWorkspace({ topicId, focus }: { topicId: string; focus: Stu
                 {content.map((c) => {
                   const done = completed.has(c.id);
                   return (
-                    <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2">
+                    <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3 py-2">
                       <button type="button" onClick={() => openContent(c)} disabled={busyId === c.id} className="min-h-[44px] min-w-0 flex-1 text-left text-sm text-copper-dark hover:underline disabled:opacity-60">
-                        <span className="mr-1.5 font-mono text-[10px] uppercase text-inkmuted">{c.type}</span>{c.title}
+                        <span className="mr-2 rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] uppercase text-inkmuted">{c.type}</span>{c.title}
                       </button>
                       {done ? (
-                        <span className="text-xs font-medium text-trace-dark">✓ Completed</span>
+                        <span className="rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wide text-trace-dark">✓ Completed</span>
                       ) : (
-                        <button type="button" onClick={() => markComplete(c.id)} disabled={busyId === c.id} className="min-h-[44px] rounded-md border border-line px-3 text-xs text-ink hover:border-copper disabled:opacity-60">
+                        <button type="button" onClick={() => markComplete(c.id)} disabled={busyId === c.id} className="min-h-[40px] rounded-xl border border-line bg-panel px-3 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark disabled:opacity-60">
                           {busyId === c.id ? "Saving…" : "Mark complete"}
                         </button>
                       )}
@@ -281,7 +284,7 @@ export function StudyWorkspace({ topicId, focus }: { topicId: string; focus: Stu
                   <li key={n.id}>
                     <button type="button" onClick={() => openFile(n.file_path, n.id, "notes")} disabled={busyId === n.id} className={`${linkBtn} w-full justify-between gap-2 text-left disabled:opacity-60`}>
                       <span className="min-w-0 truncate">📄 {n.title}</span>
-                      <span className="shrink-0 text-xs text-inkmuted">{busyId === n.id ? "Opening…" : kb(n.file_size_bytes) ?? "PDF"}</span>
+                      <span className="shrink-0 font-mono text-xs text-inkmuted">{busyId === n.id ? "Opening…" : kb(n.file_size_bytes) ?? "PDF"}</span>
                     </button>
                   </li>
                 ))}
@@ -297,7 +300,7 @@ export function StudyWorkspace({ topicId, focus }: { topicId: string; focus: Stu
                 <FormulaList rows={formulas} />
                 {generalFormulas.length > 0 && (
                   <div className={formulas.length ? "mt-4" : ""}>
-                    <p className="mb-2 text-xs font-medium uppercase tracking-wide text-inkmuted">General formulas for {ctx.subject_name}</p>
+                    <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">General formulas for {ctx.subject_name}</p>
                     <FormulaList rows={generalFormulas} />
                   </div>
                 )}
@@ -348,10 +351,12 @@ function FormulaList({ rows }: { rows: FormulaRow[] }) {
   return (
     <ul className="space-y-2">
       {rows.map((f) => (
-        <li key={f.id} className="rounded-md border border-line px-3 py-2">
-          <p className="text-sm font-medium text-ink">{f.name}</p>
-          <p className="mt-0.5 break-words font-mono text-sm text-ink">{f.expression}</p>
-          {f.description && <p className="mt-1 text-xs text-inkmuted">{f.description}</p>}
+        <li key={f.id} className="rounded-xl border border-line/80 bg-paper/60 px-3.5 py-2.5">
+          <p className="text-sm font-semibold text-ink">{f.name}</p>
+          <div className="mt-1 overflow-x-auto rounded-lg border border-line/60 bg-panel/70 px-2.5 py-1.5">
+            <p className="break-words font-mono text-sm text-copper-dark">{f.expression}</p>
+          </div>
+          {f.description && <p className="mt-1.5 text-xs text-inkmuted">{f.description}</p>}
           {f.example && <p className="mt-1 break-words text-xs text-inkmuted">Example: {f.example}</p>}
         </li>
       ))}
@@ -362,17 +367,17 @@ function FormulaList({ rows }: { rows: FormulaRow[] }) {
 function TestList({ title, rows, attempts, spaced }: { title: string; rows: TestRow[]; attempts: Map<string, Attempts>; spaced?: boolean }) {
   return (
     <div className={spaced ? "mt-4" : ""}>
-      <p className="mb-2 text-xs font-medium uppercase tracking-wide text-inkmuted">{title}</p>
+      <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">{title}</p>
       <ul className="space-y-2">
         {rows.map((t) => {
           const a = attempts.get(t.id);
           return (
-            <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2">
+            <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3.5 py-2.5">
               <span className="min-w-0">
-                <span className="block text-sm text-ink">🧪 {t.title}</span>
-                <span className="block text-xs text-inkmuted">{t.duration_min} min{a ? ` · attempted ${a.attempts}× · best ${Math.round(a.bestPct)}%` : " · not attempted yet"}</span>
+                <span className="block text-sm font-medium text-ink">🧪 {t.title}</span>
+                <span className="block font-mono text-[11px] text-inkmuted">{t.duration_min} min{a ? ` · attempted ${a.attempts}× · best ${Math.round(a.bestPct)}%` : " · not attempted yet"}</span>
               </span>
-              <Link to={`/student/tests/${t.id}`} className="inline-flex min-h-[44px] items-center rounded-md border border-line px-3 text-xs text-ink hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">
+              <Link to={`/student/tests/${t.id}`} className="inline-flex min-h-[40px] items-center rounded-xl border border-line bg-panel px-3 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper">
                 {a ? "Retake test" : "Start test"}
               </Link>
             </li>

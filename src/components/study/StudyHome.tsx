@@ -29,9 +29,22 @@ export function StudyHome() {
   }, [key]);
 
   return (
-    <div>
-      <PageHeader title="Study Mode" subtitle="Pick a subject, unit and topic, then work through its content, notes, formulas and tests." />
-      <div className="mb-6"><ContinueStudying fallback="Choose a subject to start studying." /></div>
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Study Mode"
+          subtitle="Pick a subject, unit and topic, then work through its content, notes, formulas and tests."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Study Workspace
+            </span>
+          }
+        />
+        <div className="rounded-xl border border-line/80 bg-paper/60 px-3.5 py-2.5">
+          <ContinueStudying fallback="Choose a subject to start studying." />
+        </div>
+      </div>
 
       {subjects === null && !error && <LoadingState label="Loading your subjects…" />}
       {error && <ErrorState message={error} onRetry={retry} />}
@@ -44,15 +57,17 @@ export function StudyHome() {
             <Link
               key={s.subject_id}
               to={studyUrl({ subject: s.subject_id })}
-              className="rounded-lg border border-line bg-panel px-4 py-3 hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper"
+              className="glass-card rounded-2xl p-4 transition-colors hover:border-copper/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-medium text-ink">{s.subject_name}</p>
-                <span className="shrink-0 font-mono text-xs text-ink">{s.progress_pct}%</span>
+                <p className="text-sm font-semibold text-ink">{s.subject_name}</p>
+                <span className="shrink-0 rounded-full border border-trace/30 bg-trace-light/70 px-2 py-0.5 font-mono text-[11px] font-medium text-trace-dark">
+                  {s.progress_pct}%
+                </span>
               </div>
-              <p className="mb-2 font-mono text-xs text-inkmuted">{s.subject_code ?? "No code"}</p>
+              <p className="mb-2.5 mt-0.5 font-mono text-xs text-inkmuted">{s.subject_code ?? "No code"}</p>
               <ProgressBar pct={s.progress_pct} label={`${s.subject_name} progress`} />
-              <p className="mt-1.5 text-xs text-inkmuted">
+              <p className="mt-2 text-xs text-inkmuted">
                 {s.content_total === 0 ? "No content published yet" : `${s.content_completed}/${s.content_total} content completed`}
               </p>
             </Link>

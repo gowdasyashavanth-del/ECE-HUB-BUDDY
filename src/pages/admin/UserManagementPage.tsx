@@ -371,48 +371,56 @@ export function UserManagementPage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="User Management"
-        subtitle="Create real Student and Teacher accounts — a real Supabase Auth login plus the matching profile and academic assignment, in one step."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="User Management"
+          subtitle="Create real Student and Teacher accounts — a real Supabase Auth login plus the matching profile and academic assignment, in one step."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Identity &amp; Access
+            </span>
+          }
+        />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        {(["student", "teacher"] as const).map((t) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {(["student", "teacher"] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => {
+                setTab(t);
+                setShowForm(false);
+                setFormError(null);
+                setSuccessNote(null);
+              }}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${tab === t ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}
+            >
+              {t === "student" ? "Students" : "Teachers"}
+            </button>
+          ))}
           <button
-            key={t}
             onClick={() => {
-              setTab(t);
-              setShowForm(false);
+              setShowForm((v) => !v);
               setFormError(null);
               setSuccessNote(null);
             }}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium ${tab === t ? "bg-copper text-oncopper" : "border border-line text-ink hover:border-copper"}`}
+            className="ml-auto rounded-xl bg-copper px-3.5 py-1.5 text-xs font-semibold text-oncopper transition-colors hover:bg-copper-dark"
           >
-            {t === "student" ? "Students" : "Teachers"}
+            {showForm ? "Cancel" : tab === "student" ? "+ Add Student" : "+ Add Teacher"}
           </button>
-        ))}
-        <button
-          onClick={() => {
-            setShowForm((v) => !v);
-            setFormError(null);
-            setSuccessNote(null);
-          }}
-          className="ml-auto rounded-md bg-copper px-3 py-1.5 text-sm font-medium text-oncopper hover:bg-copper-dark"
-        >
-          {showForm ? "Cancel" : tab === "student" ? "+ Add Student" : "+ Add Teacher"}
-        </button>
+        </div>
       </div>
 
       {successNote && (
-        <div className="mb-4 rounded-lg border border-trace-dark/30 bg-trace-light px-4 py-3 text-sm text-trace-dark">{successNote}</div>
+        <div className="rounded-xl border border-trace-dark/30 bg-trace-light px-4 py-3 text-sm text-trace-dark">{successNote}</div>
       )}
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading user management data…" />}
 
       {!loading && !loadError && showForm && (
-        <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+        <div className="glass-surface rounded-2xl p-5">
           <p className="mb-3 font-display text-sm font-semibold text-ink">
             {tab === "student" ? "Add Student" : "Add Teacher"}
           </p>
@@ -561,7 +569,7 @@ export function UserManagementPage() {
       {!loading && !loadError && (
         <>
           {editingId && (
-            <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+            <div className="glass-surface rounded-2xl p-5">
               {(() => {
                 const u = users.find((x) => x.id === editingId);
                 if (!u) return null;
@@ -691,9 +699,9 @@ export function UserManagementPage() {
               message={`Use "+ Add ${tab === "student" ? "Student" : "Teacher"}" above to create the first real account.`}
             />
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-line">
+            <div className="glass-surface overflow-x-auto rounded-2xl">
               <table className="w-full text-left text-sm">
-                <thead className="bg-paper text-xs uppercase text-inkmuted">
+                <thead className="bg-paper/60 text-xs uppercase text-inkmuted">
                   <tr>
                     <th className="px-3 py-2">Name</th>
                     <th className="px-3 py-2">Email</th>

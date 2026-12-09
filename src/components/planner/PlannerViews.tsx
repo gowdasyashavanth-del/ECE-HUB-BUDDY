@@ -16,10 +16,10 @@ const EMPTY = "No upcoming academic events";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-6">
-      <p className="mb-2 font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">{title}</p>
+    <section className="glass-surface mb-4 rounded-2xl p-4">
+      <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">{title}</p>
       <div className="space-y-2">{children}</div>
-    </div>
+    </section>
   );
 }
 

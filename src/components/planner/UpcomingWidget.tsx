@@ -27,20 +27,24 @@ export function UpcomingWidget({ limit = 5 }: { limit?: number }) {
   }, [limit]);
 
   return (
-    <div className="mb-8">
-      <div className="mb-2 flex items-center justify-between">
-        <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">📅 Upcoming</p>
+    <section className="glass-card rounded-2xl p-4" aria-label="Upcoming academic events">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">📅 Upcoming</p>
         <Link to="/student/planner" className="text-xs font-medium text-copper-dark hover:underline">Open Planner →</Link>
       </div>
       {events === null && <LoadingState label="Loading upcoming events…" />}
       {error && <p className="text-sm text-danger" role="alert">{error}</p>}
       {events !== null && !error && events.length === 0 && (
-        <div className="rounded-md border border-dashed border-line bg-panel px-3 py-4 text-sm text-inkmuted">No upcoming academic events.</div>
+        <div className="rounded-xl border border-dashed border-line bg-paper/50 px-3 py-4 text-sm text-inkmuted">No upcoming academic events.</div>
       )}
       {events !== null && events.length > 0 && (
         <div className="space-y-1.5">
           {events.map((ev) => (
-            <Link key={ev.id} to="/student/planner" className="flex items-center gap-3 rounded-md border border-line bg-panel px-3 py-2 text-sm hover:border-copper">
+            <Link
+              key={ev.id}
+              to="/student/planner"
+              className="flex items-center gap-3 rounded-xl border border-line/80 bg-paper/55 px-3 py-2 text-sm transition-colors hover:border-copper/60"
+            >
               <span className="w-14 shrink-0 font-mono text-xs text-inkmuted">{fmtShortDate(new Date(ev.anchor_at))}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium text-ink">{ev.title}</span>
@@ -55,6 +59,6 @@ export function UpcomingWidget({ limit = 5 }: { limit?: number }) {
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

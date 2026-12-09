@@ -152,16 +152,16 @@ export function CrDesignationsPage() {
     if (isEditing) {
       return (
         <div className="flex flex-wrap items-center gap-2">
-          <select value={pickedStudentId} onChange={(e) => setPickedStudentId(e.target.value)} className="rounded-md border border-line bg-paper px-2 py-1.5 text-sm text-ink">
+          <select value={pickedStudentId} onChange={(e) => setPickedStudentId(e.target.value)} className="rounded-xl border border-line bg-field px-2.5 py-1.5 text-sm text-ink focus:border-copper focus:outline-none">
             <option value="">Select a student…</option>
             {eligible.map((s) => (
               <option key={s.id} value={s.id}>{s.full_name || s.email}</option>
             ))}
           </select>
-          <button onClick={confirmAssign} disabled={saving} className="rounded-md bg-copper px-3 py-1.5 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-50">
+          <button onClick={confirmAssign} disabled={saving} className="rounded-xl bg-copper px-3 py-1.5 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-50">
             {saving ? "Saving…" : "Save"}
           </button>
-          <button onClick={() => setEditing(null)} className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink">
+          <button onClick={() => setEditing(null)} className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-ink">
             Cancel
           </button>
         </div>
@@ -171,19 +171,19 @@ export function CrDesignationsPage() {
     return (
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-inkmuted">{designation}</p>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">{designation}</p>
           <p className="text-sm text-ink">{student ? student.full_name || student.email : "Not assigned"}</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => startEdit(sectionId, designation, existing)}
             disabled={eligible.length === 0 && !existing}
-            className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper disabled:opacity-40"
+            className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper disabled:opacity-40"
           >
             {existing ? "Replace" : "Assign"}
           </button>
           {existing && (
-            <button onClick={() => handleEnd(existing)} className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger">
+            <button onClick={() => handleEnd(existing)} className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger">
               End
             </button>
           )}
@@ -193,11 +193,19 @@ export function CrDesignationsPage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="CR1 / CR2 Designations"
-        subtitle="One CR1 and one CR2 per section. A CR must currently belong to that section — this is a designation, not a role."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="CR1 / CR2 Designations"
+          subtitle="One CR1 and one CR2 per section. A CR must currently belong to that section — this is a designation, not a role."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Class Representatives
+            </span>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading sections…" />}
@@ -206,22 +214,22 @@ export function CrDesignationsPage() {
         <EmptyState title="No sections yet" message="Set up Academic Structure (Sections) first." />
       )}
 
-      {rowError && <p className="mb-4 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
+      {rowError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
 
       {!loading && !loadError && sections.length > 0 && (
         <div className="space-y-3">
           {sections.map((s) => {
             const eligibleCount = (studentsBySection[s.id] ?? []).length;
             return (
-              <div key={s.id} className="rounded-lg border border-line bg-panel p-4">
+              <div key={s.id} className="glass-surface rounded-2xl p-4 sm:p-5">
                 <p className="font-display text-sm font-semibold text-ink">Section {s.name}</p>
-                <p className="mb-3 text-xs text-inkmuted">{s.breadcrumb}</p>
+                <p className="mb-3 font-mono text-xs text-inkmuted">{s.breadcrumb}</p>
                 {eligibleCount === 0 && (
                   <p className="mb-2 text-sm text-inkmuted">No students are currently assigned to this section.</p>
                 )}
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-md bg-paper p-3">{slotContent(s.id, "CR1")}</div>
-                  <div className="rounded-md bg-paper p-3">{slotContent(s.id, "CR2")}</div>
+                  <div className="glass-card rounded-xl p-3">{slotContent(s.id, "CR1")}</div>
+                  <div className="glass-card rounded-xl p-3">{slotContent(s.id, "CR2")}</div>
                 </div>
               </div>
             );

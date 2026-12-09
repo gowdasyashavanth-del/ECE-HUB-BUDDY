@@ -129,11 +129,19 @@ export function ClassTeachersPage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Class Teachers"
-        subtitle="Exactly one current class teacher per section. Replacing one ends the previous assignment (history preserved) and starts a new one."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Class Teachers"
+          subtitle="Exactly one current class teacher per section. Replacing one ends the previous assignment (history preserved) and starts a new one."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Section Leadership
+            </span>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading sections…" />}
@@ -146,20 +154,20 @@ export function ClassTeachersPage() {
         <EmptyState title="No sections yet" message="Set up Academic Structure (Sections) first." />
       )}
 
-      {rowError && <p className="mb-4 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
+      {rowError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
 
       {!loading && !loadError && sections.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {sections.map((s) => {
             const assignment = currentBySection.get(s.id);
             const teacher = assignment ? teachers.find((t) => t.id === assignment.teacher_id) : null;
             const isEditing = editingSectionId === s.id;
             return (
-              <div key={s.id} className="rounded-lg border border-line bg-panel p-4">
+              <div key={s.id} className="glass-surface rounded-2xl p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-display text-sm font-semibold text-ink">Section {s.name}</p>
-                    <p className="text-xs text-inkmuted">{s.breadcrumb}</p>
+                    <p className="font-mono text-xs text-inkmuted">{s.breadcrumb}</p>
                   </div>
 
                   {isEditing ? (
@@ -167,7 +175,7 @@ export function ClassTeachersPage() {
                       <select
                         value={pickedTeacherId}
                         onChange={(e) => setPickedTeacherId(e.target.value)}
-                        className="rounded-md border border-line bg-paper px-2 py-1.5 text-sm text-ink"
+                        className="rounded-xl border border-line bg-field px-3 py-1.5 text-sm text-ink focus:border-copper focus:outline-none"
                       >
                         <option value="">Select a teacher…</option>
                         {teachers.map((t) => (
@@ -177,27 +185,27 @@ export function ClassTeachersPage() {
                       <button
                         onClick={() => confirmAssign(s.id)}
                         disabled={saving}
-                        className="rounded-md bg-copper px-3 py-1.5 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-50"
+                        className="rounded-xl bg-copper px-3 py-1.5 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-50"
                       >
                         {saving ? "Saving…" : "Save"}
                       </button>
-                      <button onClick={() => setEditingSectionId(null)} className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink">
+                      <button onClick={() => setEditingSectionId(null)} className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-ink">
                         Cancel
                       </button>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <div className="text-right">
                         <p className="text-sm text-ink">{teacher ? (teacher.full_name || teacher.email) : "No class teacher assigned"}</p>
                         {assignment && (
-                          <p className="text-xs text-inkmuted">
+                          <p className="font-mono text-xs text-inkmuted">
                             Since {new Date(assignment.assigned_at).toLocaleDateString()}
                           </p>
                         )}
                       </div>
                       <button
                         onClick={() => startEdit(s.id, assignment)}
-                        className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper"
+                        className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark"
                       >
                         {assignment ? "Change" : "Assign"}
                       </button>
@@ -205,7 +213,7 @@ export function ClassTeachersPage() {
                         <button
                           onClick={() => handleRemoveClassTeacher(s.id)}
                           disabled={saving}
-                          className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-danger hover:border-danger disabled:opacity-50"
+                          className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-danger transition-colors hover:border-danger disabled:opacity-50"
                         >
                           Remove
                         </button>

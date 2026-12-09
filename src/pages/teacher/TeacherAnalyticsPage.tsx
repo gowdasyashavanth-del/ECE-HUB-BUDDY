@@ -9,7 +9,7 @@ import { fmtPct, getPairStats, getRoster, type PairStats, type RosterRow } from 
 type Attention = "all" | "no_attempts" | "no_content" | "inactive";
 const INACTIVE_DAYS = 14;
 const ROSTER_LIMIT = 300;
-const selectCls = "rounded-md border border-line bg-panel px-2.5 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
+const selectCls = "rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
 
 const pairKey = (p: { section_id: string; subject_id: string }) => `${p.subject_id}|${p.section_id}`;
 const isInactive = (r: RosterRow) => !r.last_activity || Date.now() - new Date(r.last_activity).getTime() > INACTIVE_DAYS * 86_400_000;
@@ -91,23 +91,45 @@ export function TeacherAnalyticsPage() {
 
   if (pairs.length === 0) {
     return (
-      <div>
-        <PageHeader title="Teacher Analytics" subtitle="Performance for the subjects and sections you teach." />
+      <div className="space-y-4 pb-6">
+        <div className="glass-surface rounded-2xl p-4 sm:p-5">
+          <PageHeader
+            title="Teacher Analytics"
+            subtitle="Performance for the subjects and sections you teach."
+            badge={
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+                <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+                Telemetry
+              </span>
+            }
+          />
+        </div>
         <Empty>No analytics yet — you haven't been assigned a subject and section. Once an admin assigns you, your students' progress appears here.</Empty>
       </div>
     );
   }
 
   return (
-    <div>
-      <PageHeader title="Teacher Analytics" subtitle="Only the subject + section combinations you are assigned to. Descriptive figures from real student activity." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Teacher Analytics"
+          subtitle="Only the subject + section combinations you are assigned to. Descriptive figures from real student activity."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Telemetry
+            </span>
+          }
+        />
 
-      <div className="mb-5 flex flex-wrap items-center gap-2">
-        <label className="text-sm text-inkmuted" htmlFor="pair-filter">Scope</label>
-        <select id="pair-filter" className={selectCls} value={selected} onChange={(e) => setSelected(e.target.value)}>
-          <option value="">All my subjects & sections</option>
-          {pairs.map((p) => <option key={pairKey(p)} value={pairKey(p)}>{p.subject_name} — Section {p.section_name}</option>)}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-sm text-inkmuted" htmlFor="pair-filter">Scope</label>
+          <select id="pair-filter" className={selectCls} value={selected} onChange={(e) => setSelected(e.target.value)}>
+            <option value="">All my subjects & sections</option>
+            {pairs.map((p) => <option key={pairKey(p)} value={pairKey(p)}>{p.subject_name} — Section {p.section_name}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">

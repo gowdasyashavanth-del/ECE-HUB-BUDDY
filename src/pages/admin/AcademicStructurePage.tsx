@@ -114,19 +114,27 @@ export function AcademicStructurePage() {
   }
 
   const addLinkClass =
-    "inline-block rounded-md border border-line px-2.5 py-1 text-xs font-medium text-copper-dark hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+    "inline-block rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-copper-dark transition-colors hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
 
   return (
-    <div>
-      <PageHeader
-        title="Academic Structure"
-        subtitle="Academic Year → Regulation → Program → Semester → Section / Subject → Unit → Topic → Content"
-        action={
-          <Link to="/admin/academic/academic-years" className={addLinkClass}>
-            Manage all entities →
-          </Link>
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Academic Structure"
+          subtitle="Academic Year → Regulation → Program → Semester → Section / Subject → Unit → Topic → Content"
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Academic Hierarchy
+            </span>
+          }
+          action={
+            <Link to="/admin/academic/academic-years" className={addLinkClass}>
+              Manage all entities →
+            </Link>
+          }
+        />
+      </div>
 
       {error && <ErrorState message={error} onRetry={load} />}
 
@@ -143,7 +151,7 @@ export function AcademicStructurePage() {
       {!error && years !== null && years.length > 0 && (
         <div className="space-y-4">
           {years.map((year) => (
-            <div key={year.id} className="rounded-lg border border-line bg-panel p-4">
+            <div key={year.id} className="glass-surface rounded-2xl p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-display text-sm font-semibold text-ink">{year.name}</p>
                 {year.is_current && <Badge tone="current">Current</Badge>}

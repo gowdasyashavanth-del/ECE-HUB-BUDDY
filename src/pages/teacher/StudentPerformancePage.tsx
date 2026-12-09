@@ -258,19 +258,27 @@ export function StudentPerformancePage() {
   ];
 
   return (
-    <div>
-      <PageHeader
-        title="Student Performance"
-        subtitle="Test scores and content progress for students you teach."
-        action={
-          students && students.length > 0 ? (
-            <div className="flex gap-2">
-              <button onClick={() => exportToCsv("student-performance", exportColumns, exportRows)} className="rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-copper">Export CSV</button>
-              <button onClick={() => exportToPdf("Student Performance", exportColumns, exportRows)} className="rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-copper">Export PDF</button>
-            </div>
-          ) : undefined
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Student Performance"
+          subtitle="Test scores and content progress for students you teach."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Performance Tracking
+            </span>
+          }
+          action={
+            students && students.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => exportToCsv("student-performance", exportColumns, exportRows)} className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Export CSV</button>
+                <button onClick={() => exportToPdf("Student Performance", exportColumns, exportRows)} className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Export PDF</button>
+              </div>
+            ) : undefined
+          }
+        />
+      </div>
 
       {error && <ErrorState message={error} onRetry={() => setSelectedId((id) => id)} />}
 
@@ -285,30 +293,32 @@ export function StudentPerformancePage() {
 
       {!error && assignments !== null && assignments.length > 0 && (
         <>
-          {assignments.length > 1 && (
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-inkmuted">Subject / Section</span>
-              <select
-                value={selectedId ?? ""}
-                onChange={(e) => setSelectedId(e.target.value)}
-                className="rounded-md border border-line bg-panel px-2.5 py-1.5 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
-              >
-                {assignments.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.subject_name} · Section {a.section_name}
-                    {a.semester_number ? ` · Sem ${a.semester_number}` : ""}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div className="glass-surface rounded-2xl p-4">
+            {assignments.length > 1 && (
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-inkmuted">Subject / Section</span>
+                <select
+                  value={selectedId ?? ""}
+                  onChange={(e) => setSelectedId(e.target.value)}
+                  className="rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+                >
+                  {assignments.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.subject_name} · Section {a.section_name}
+                      {a.semester_number ? ` · Sem ${a.semester_number}` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
-          {selectedAssignment && (
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-inkmuted">
-              {selectedAssignment.program_name ?? "—"} · Semester {selectedAssignment.semester_number ?? "—"} ·
-              Section {selectedAssignment.section_name}
-            </p>
-          )}
+            {selectedAssignment && (
+              <p className="font-mono text-[11px] uppercase tracking-widest text-inkmuted">
+                {selectedAssignment.program_name ?? "—"} · Semester {selectedAssignment.semester_number ?? "—"} ·
+                Section {selectedAssignment.section_name}
+              </p>
+            )}
+          </div>
 
           {students === null && <LoadingState label="Loading student performance…" />}
 
@@ -317,7 +327,7 @@ export function StudentPerformancePage() {
           )}
 
           {students !== null && students.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+            <div className="glass-surface overflow-x-auto rounded-2xl">
               <table className="min-w-full divide-y divide-line text-sm">
                 <thead>
                   <tr className="text-left font-mono text-[11px] uppercase tracking-widest text-inkmuted">

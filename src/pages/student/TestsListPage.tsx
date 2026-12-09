@@ -52,8 +52,26 @@ export function TestsListPage() {
   }
 
   return (
-    <div>
-      <PageHeader title="Tests" subtitle="Tests available for your enrolled subjects." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Tests"
+          subtitle="Tests available for your enrolled subjects."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Assessments
+            </span>
+          }
+          action={
+            tests !== null ? (
+              <span className="rounded-full border border-line bg-paper/70 px-2.5 py-1 font-mono text-[11px] text-inkmuted">
+                {tests.length} available
+              </span>
+            ) : undefined
+          }
+        />
+      </div>
 
       {error && <ErrorState message={error} onRetry={load} />}
       {!error && tests === null && <LoadingState label="Loading tests…" />}
@@ -66,19 +84,31 @@ export function TestsListPage() {
           {tests.map((t) => {
             const best = bestResultFor(t.id);
             return (
-              <div key={t.id} className="rounded-lg border border-line bg-panel p-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">{first<{ name: string }>(t.subjects as never)?.name ?? "—"}</p>
-                <p className="mt-1 font-body text-sm font-medium text-ink">{t.title}</p>
-                <p className="mt-1 text-xs text-inkmuted">{t.duration_min ? `${t.duration_min} min` : "No time limit"}</p>
-                {best && (
-                  <p className="mt-2 font-mono text-xs text-trace-dark">Best: {best.score}/{best.total}</p>
-                )}
-                <Link
-                  to={`/student/tests/${t.id}`}
-                  className="mt-3 inline-block rounded-md bg-copper px-3 py-1.5 text-xs font-medium text-oncopper hover:bg-copper-dark"
-                >
-                  {best ? "Retake Test" : "Start Test"}
-                </Link>
+              <div key={t.id} className="glass-card flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-copper/60">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-mono text-[10.5px] uppercase tracking-wider text-inkmuted">
+                      {first<{ name: string }>(t.subjects as never)?.name ?? "—"}
+                    </p>
+                    <span className="shrink-0 rounded-full border border-line bg-paper/70 px-2 py-0.5 font-mono text-[10px] text-inkmuted">
+                      {t.duration_min ? `${t.duration_min} min` : "No time limit"}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-body text-sm font-semibold text-ink">{t.title}</p>
+                  {best && (
+                    <p className="mt-2 inline-flex rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-trace-dark">
+                      Best: {best.score}/{best.total}
+                    </p>
+                  )}
+                </div>
+                <div className="mt-4">
+                  <Link
+                    to={`/student/tests/${t.id}`}
+                    className="inline-flex min-h-[38px] items-center rounded-xl bg-copper px-3.5 py-1.5 text-xs font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+                  >
+                    {best ? "Retake Test →" : "Start Test →"}
+                  </Link>
+                </div>
               </div>
             );
           })}

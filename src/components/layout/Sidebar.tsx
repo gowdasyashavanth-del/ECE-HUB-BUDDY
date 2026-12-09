@@ -138,10 +138,10 @@ export function Sidebar({ role, onNavigate }: { role: UserRole; onNavigate?: () 
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     [
-                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-body transition-colors",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-body transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper",
                       isActive
-                        ? "bg-trace-light text-trace-dark font-medium"
-                        : "text-inkmuted hover:bg-paper hover:text-ink",
+                        ? "border border-copper/30 bg-copper-light/70 text-copper-dark font-medium shadow-sm"
+                        : "border border-transparent text-inkmuted hover:bg-paper/70 hover:text-ink",
                     ].join(" ")
                   }
                 >
@@ -149,12 +149,12 @@ export function Sidebar({ role, onNavigate }: { role: UserRole; onNavigate?: () 
                     <>
                       <span
                         className={[
-                          "h-1.5 w-1.5 rounded-full",
-                          isActive ? "bg-trace" : "bg-line",
+                          "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
+                          isActive ? "bg-copper" : "bg-line",
                         ].join(" ")}
                         aria-hidden="true"
                       />
-                      {item.label}
+                      <span className="truncate">{item.label}</span>
                     </>
                   )}
                 </NavLink>

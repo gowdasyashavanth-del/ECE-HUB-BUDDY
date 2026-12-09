@@ -147,65 +147,76 @@ export function AnnouncementsFeed() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Announcements"
-        subtitle="Relevant to your current academic context."
-        action={
-          crSectionId ? (
-            <button onClick={() => setComposing((c) => !c)} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark">
-              {composing ? "Cancel" : "+ Post to My Section"}
-            </button>
-          ) : undefined
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Announcements"
+          subtitle="Relevant to your current academic context."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Section Feed
+            </span>
+          }
+          action={
+            crSectionId ? (
+              <button
+                onClick={() => setComposing((c) => !c)}
+                className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+              >
+                {composing ? "Cancel" : "+ Post to My Section"}
+              </button>
+            ) : undefined
+          }
+        />
+      </div>
 
       {crSectionId && composing && (
-        <div className="mb-6 rounded-lg border border-line bg-panel p-5">
-          <p className="mb-3 font-display text-sm font-semibold text-ink">New Section Note</p>
+        <div className="glass-surface rounded-2xl p-5">
+          <p className="mb-1 font-display text-sm font-semibold text-ink">New Section Note</p>
           <p className="mb-3 text-xs text-inkmuted">As CR, this posts to your own current section only.</p>
           <div>
-            <label className="block text-xs font-medium text-inkmuted">Title</label>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
+            <label htmlFor="ann-title" className="block text-xs font-medium text-inkmuted">Title</label>
+            <input id="ann-title" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
           </div>
           <div className="mt-3">
-            <label className="block text-xs font-medium text-inkmuted">Body</label>
-            <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
+            <label htmlFor="ann-body" className="block text-xs font-medium text-inkmuted">Body</label>
+            <textarea id="ann-body" value={body} onChange={(e) => setBody(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
           </div>
           <div className="mt-3">
             <label className="block text-xs font-medium text-inkmuted">Poster / Image (optional)</label>
             {posterPreview ? (
               <div className="mt-1 space-y-2">
-                <div className="relative max-w-xs overflow-hidden rounded-md border border-line bg-paper">
+                <div className="relative max-w-xs overflow-hidden rounded-xl border border-line bg-paper">
                   <img src={posterPreview} alt="Poster preview" className="max-h-48 w-full object-contain" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className="cursor-pointer rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-copper">
+                  <label className="cursor-pointer rounded-xl border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-copper">
                     Replace image
                     <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handlePosterChange} className="sr-only" />
                   </label>
-                  <button type="button" onClick={handleRemovePoster} className="rounded-md border border-danger/40 px-3 py-1.5 text-xs font-medium text-danger hover:bg-danger/5">
+                  <button type="button" onClick={handleRemovePoster} className="rounded-xl border border-danger/40 px-3 py-1.5 text-xs font-medium text-danger hover:bg-danger/5">
                     Remove
                   </button>
                 </div>
               </div>
             ) : (
               <div className="mt-1">
-                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handlePosterChange} className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
+                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handlePosterChange} className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none" />
                 <p className="mt-1 text-xs text-inkmuted">PNG, JPEG, or WebP up to 5 MB.</p>
               </div>
             )}
             {posterError && <p className="mt-1 text-xs text-danger">{posterError}</p>}
           </div>
-          {formError && <p className="mt-3 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{formError}</p>}
-          <button onClick={handlePost} disabled={saving} className="mt-4 rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-60">
+          {formError && <p className="mt-3 rounded-xl border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{formError}</p>}
+          <button onClick={handlePost} disabled={saving} className="mt-4 rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-60">
             {saving ? "Posting…" : "Post Note"}
           </button>
         </div>
       )}
 
       {error && <ErrorState message={error} onRetry={load} />}
-      {rowActionError && <div className="mb-4"><ErrorState message={rowActionError} onRetry={() => setRowActionError(null)} /></div>}
+      {rowActionError && <ErrorState message={rowActionError} onRetry={() => setRowActionError(null)} />}
       {!error && rows === null && <LoadingState label="Loading announcements…" />}
       {!error && rows !== null && rows.length === 0 && (
         <EmptyState title="No announcements yet" message="Announcements from your teachers or admin will appear here." />
@@ -214,11 +225,11 @@ export function AnnouncementsFeed() {
       {!error && rows !== null && rows.length > 0 && (
         <div className="space-y-3">
           {rows.map((row) => (
-            <div key={row.id} className="rounded-lg border border-line bg-panel p-4">
+            <article key={row.id} className="glass-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ink">{row.title}</p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-inkmuted">{row.body}</p>
+                  <p className="font-display text-base font-semibold text-ink">{row.title}</p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-inkmuted">{row.body}</p>
                   {row.image_url && (
                     <div className="mt-3 max-w-sm">
                       <PosterImage src={row.image_url} alt={row.title} maxHeightClass="max-h-60" />
@@ -226,14 +237,19 @@ export function AnnouncementsFeed() {
                   )}
                 </div>
                 {profile && row.created_by === profile.id && (
-                  <button onClick={() => handleDelete(row)} className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger">Delete</button>
+                  <button
+                    onClick={() => handleDelete(row)}
+                    className="shrink-0 rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger"
+                  >
+                    Delete
+                  </button>
                 )}
               </div>
-              <div className="mt-2 flex items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/60 pt-2.5">
                 <Badge tone="muted">{scopeDisplay(row, scopeLabels)}</Badge>
                 <span className="font-mono text-[10px] text-inkmuted">{new Date(row.created_at).toLocaleDateString()}</span>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}

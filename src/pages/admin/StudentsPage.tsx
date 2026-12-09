@@ -110,30 +110,39 @@ export function StudentsPage() {
   }
 
   return (
-    <div>
-      <PageHeader title="Students" subtitle="View and search students. Manage academic assignment on the Student Assignments page." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Students"
+          subtitle="View and search students. Manage academic assignment on the Student Assignments page."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Student Directory
+            </span>
+          }
+        />
 
-      <div className="mb-4">
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email, or USN…"
-          className="w-full max-w-sm rounded-md border border-line bg-panel px-3 py-2 text-sm focus:border-copper focus:outline-none"
+          className="w-full max-w-sm rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
         />
       </div>
 
       {error && <ErrorState message={error} onRetry={load} />}
-      {usnError && <p className="mb-4 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{usnError}</p>}
+      {usnError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{usnError}</p>}
       {!error && students === null && <LoadingState label="Loading students…" />}
       {!error && students !== null && students.length === 0 && (
         <EmptyState title="No students yet" message="Students appear here automatically once they sign up." />
       )}
 
       {!error && filtered && filtered.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+        <div className="glass-surface overflow-x-auto rounded-2xl">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-paper">
+              <tr className="border-b border-line bg-paper/60">
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Name</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">USN</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Email</th>

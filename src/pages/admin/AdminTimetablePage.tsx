@@ -105,7 +105,7 @@ const emptyForm = (
   batch2_room: "",
 });
 
-const selectCls = "mt-1 w-full rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink";
+const selectCls = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none";
 
 export function AdminTimetablePage() {
   const [loading, setLoading] = useState(true);
@@ -573,7 +573,7 @@ export function AdminTimetablePage() {
     const batch = batches.find((b) => b.id === e.lab_batch_id);
 
     if (e.block_type === "break") {
-      return <span className="font-semibold text-amber-800 dark:text-amber-300 text-xs">{e.label || "Break"}</span>;
+      return <span className="font-semibold text-copper-dark text-xs">{e.label || "Break"}</span>;
     }
     if (e.block_type === "activity" || e.block_type === "other") {
       return (
@@ -596,7 +596,7 @@ export function AdminTimetablePage() {
           <div className="text-[11px] font-medium text-inkmuted mt-1 truncate max-w-full flex items-center justify-center gap-1" title={teacher.full_name || teacher.email}>
             <span className="truncate">{teacher.full_name || teacher.email}</span>
             {e.teacher_id && e.subject_id && !teacherAssignments.some((ta) => ta.teacher_id === e.teacher_id && ta.section_id === e.section_id && ta.subject_id === e.subject_id) && (
-              <span className="rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-1 py-0.5 text-[9px] font-medium shrink-0" title="Teacher not active in Teacher Assignments for this subject">
+              <span className="rounded border border-copper/25 bg-copper-light/70 text-copper-dark px-1 py-0.5 text-[9px] font-medium shrink-0" title="Teacher not active in Teacher Assignments for this subject">
                 Unassigned
               </span>
             )}
@@ -612,18 +612,21 @@ export function AdminTimetablePage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Timetable"
-        subtitle="Official college schedule grid, dynamically generated from teacher assignments and section entries."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Timetable"
+          subtitle="Official college schedule grid, dynamically generated from teacher assignments and section entries."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Timetable Builder
+            </span>
+          }
+        />
 
-      {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
-      {loading && !loadError && <LoadingState label="Loading…" />}
-
-      {!loading && !loadError && (
-        <>
-          <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {!loading && !loadError && (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-5">
             <select
               value={yearId}
               onChange={(e) => {
@@ -687,6 +690,14 @@ export function AdminTimetablePage() {
               {filteredSections.map((s) => <option key={s.id} value={s.id}>Section {s.name}</option>)}
             </select>
           </div>
+        )}
+      </div>
+
+      {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
+      {loading && !loadError && <LoadingState label="Loading…" />}
+
+      {!loading && !loadError && (
+        <>
 
           {!sectionId ? (
             <EmptyState title="Select a section" message="Select an academic year, semester and section to view the timetable." />
@@ -708,8 +719,8 @@ export function AdminTimetablePage() {
               </div>
 
               {/* Desktop / Tablet Official Academic Timetable Grid */}
-              <div className="hidden sm:block overflow-x-auto rounded-xl border border-line bg-panel shadow-xs">
-                <table className="w-full min-w-[1020px] border-collapse text-xs">
+              <div className="glass-surface hidden sm:block overflow-x-auto rounded-2xl shadow-xs">
+                <table className="w-full min-w-[1060px] border-collapse text-xs">
                   <thead>
                     <tr className="bg-paper/70">
                       <th className="w-28 min-w-[100px] border-b border-r border-line p-2.5 text-center font-bold uppercase tracking-wider text-ink">
@@ -720,12 +731,12 @@ export function AdminTimetablePage() {
                           return (
                             <th
                               key={col.label}
-                              className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/40 dark:border-amber-700/40 bg-amber-100/70 dark:bg-amber-950/40 p-2 text-center select-none"
+                              className="w-24 min-w-[92px] border-b border-r border-copper/25 bg-copper-light/40 p-2 text-center select-none"
                             >
-                              <div className="font-extrabold text-[11px] text-amber-950 dark:text-amber-200 uppercase tracking-widest">
+                              <div className="font-extrabold text-[11px] text-copper-dark uppercase tracking-widest">
                                 {col.label}
                               </div>
-                              <div className="text-[9px] font-bold text-amber-900/90 dark:text-amber-300 whitespace-nowrap mt-0.5">
+                              <div className="text-[9px] font-bold text-inkmuted leading-tight mt-0.5">
                                 {formatTimeRange12(col.start, col.end)}
                               </div>
                             </th>
@@ -764,10 +775,10 @@ export function AdminTimetablePage() {
                                 <td
                                   key={col.label}
                                   rowSpan={DAYS.length}
-                                  className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/30 dark:border-amber-800/40 bg-amber-100/40 dark:bg-amber-950/25 text-center align-middle select-none p-0"
+                                  className="w-24 min-w-[92px] border-b border-r border-copper/20 bg-copper-light/25 text-center align-middle select-none p-0"
                                 >
                                   <div className="flex h-full flex-col items-center justify-center py-6">
-                                    <span className="font-extrabold text-xs uppercase tracking-widest text-amber-950 dark:text-amber-200 [writing-mode:vertical-rl] rotate-180">
+                                    <span className="font-extrabold text-xs uppercase tracking-widest text-copper-dark [writing-mode:vertical-rl] rotate-180">
                                       {col.label}
                                     </span>
                                   </div>
@@ -852,9 +863,10 @@ export function AdminTimetablePage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-panel p-5 shadow-xl"
+            aria-labelledby="admin-timetable-modal-title"
+            className="glass-surface relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl p-5 shadow-xl"
           >
-            <h2 className="font-display text-lg font-semibold text-ink">
+            <h2 id="admin-timetable-modal-title" className="font-display text-lg font-semibold text-ink">
               {form.id ? "Edit entry" : "Add entry"}
             </h2>
 
@@ -978,7 +990,7 @@ export function AdminTimetablePage() {
                     ))}
                   </select>
                   {sectionLabSubjects.length === 0 && (
-                    <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+                    <p className="mt-1 text-[11px] text-copper-dark">
                       No laboratory subjects are configured for this semester curriculum.
                     </p>
                   )}
@@ -998,7 +1010,7 @@ export function AdminTimetablePage() {
                     ))}
                   </select>
                   {form.batch1_subject_id && eligibleTeachersBatch1.length === 0 && (
-                    <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
+                    <p className="mt-1 text-[11px] text-copper-dark">
                       No teacher is assigned to this lab subject in this section yet. Configure the assignment in Teacher Assignments first.
                     </p>
                   )}
@@ -1048,7 +1060,7 @@ export function AdminTimetablePage() {
                     ))}
                   </select>
                   {sectionLabSubjects.length === 0 && (
-                    <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+                    <p className="mt-1 text-[11px] text-copper-dark">
                       No laboratory subjects are configured for this semester curriculum.
                     </p>
                   )}
@@ -1068,7 +1080,7 @@ export function AdminTimetablePage() {
                     ))}
                   </select>
                   {form.batch2_subject_id && eligibleTeachersBatch2.length === 0 && (
-                    <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
+                    <p className="mt-1 text-[11px] text-copper-dark">
                       No teacher is assigned to this lab subject in this section yet. Configure the assignment in Teacher Assignments first.
                     </p>
                   )}
@@ -1105,7 +1117,7 @@ export function AdminTimetablePage() {
                       ))}
                     </select>
                     {form.block_type === "lab" && sectionLabSubjects.length === 0 && (
-                      <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+                      <p className="mt-1 text-[11px] text-copper-dark">
                         No laboratory subjects are configured for this semester curriculum.
                       </p>
                     )}
@@ -1128,11 +1140,11 @@ export function AdminTimetablePage() {
                       ))}
                     </select>
                     {form.teacher_id && !eligibleTeachers.some((t) => t.id === form.teacher_id) ? (
-                      <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                      <p className="mt-1 text-xs text-copper-dark">
                         Notice: The currently assigned teacher is not active for this subject/section in Teacher Assignments. You may keep them, pick an active teacher, or select None.
                       </p>
                     ) : form.subject_id && eligibleTeachers.length === 0 ? (
-                      <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                      <p className="mt-1 text-xs text-copper-dark">
                         No teacher is assigned to this {form.block_type === "lab" ? "lab " : ""}subject in this section yet. Configure the assignment in Teacher Assignments first.
                       </p>
                     ) : null}
@@ -1317,15 +1329,15 @@ function MobileDayView({
             return (
               <div
                 key={idx}
-                className="flex items-center justify-between rounded-md border border-amber-300/60 dark:border-amber-700/60 bg-amber-100/70 dark:bg-amber-950/40 px-3 py-1.5 text-xs font-bold text-amber-950 dark:text-amber-200 shadow-2xs"
+                className="flex items-center justify-between rounded-xl border border-copper/25 bg-copper-light/35 px-3 py-1.5 text-xs font-bold text-copper-dark shadow-2xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
-                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-amber-950 dark:text-amber-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-copper" />
+                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-copper-dark">
                     {col.label}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-amber-900 dark:text-amber-300">
+                <span className="font-mono text-[11px] font-semibold text-inkmuted">
                   {formatTimeRange12(col.start, col.end)}
                 </span>
               </div>
@@ -1400,7 +1412,7 @@ function MobileDayView({
                       <div className="truncate pr-2 flex items-center gap-1">
                         <span>{teacher ? (teacher.full_name || teacher.email) : "—"}</span>
                         {e.teacher_id && e.subject_id && !teacherAssignments.some((ta) => ta.teacher_id === e.teacher_id && ta.section_id === e.section_id && ta.subject_id === e.subject_id) && (
-                          <span className="rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-1 py-0.5 text-[9px] font-medium" title="Teacher is not assigned to this subject/section in Teacher Assignments">
+                          <span className="rounded border border-copper/25 bg-copper-light/70 text-copper-dark px-1 py-0.5 text-[9px] font-medium" title="Teacher is not assigned to this subject/section in Teacher Assignments">
                             Unassigned
                           </span>
                         )}

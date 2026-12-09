@@ -86,19 +86,32 @@ export function TeacherLabBatchesPage() {
   if (sectionsStatus !== "ready") return <LoadingState label="Loading your class-teacher sections…" />;
 
   return (
-    <div>
-      <PageHeader title="Lab Batches" subtitle="Assign students in your section to a lab batch." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Lab Batches"
+          subtitle="Assign students in your section to a lab batch."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Class Teacher Ops
+            </span>
+          }
+        />
+      </div>
 
       {sections.length === 0 ? (
         <EmptyState title="You're not a Class Teacher yet" message="This page is only for sections where you're assigned as Class Teacher." />
       ) : (
         <>
-          <select value={sectionId} onChange={(e) => selectSection(e.target.value)} className="mb-4 rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink">
-            <option value="">Select section</option>
-            {sections.map((s) => <option key={s.id} value={s.id}>Section {s.name}</option>)}
-          </select>
+          <div className="glass-surface rounded-2xl p-4">
+            <select value={sectionId} onChange={(e) => selectSection(e.target.value)} className="rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none">
+              <option value="">Select section</option>
+              {sections.map((s) => <option key={s.id} value={s.id}>Section {s.name}</option>)}
+            </select>
+          </div>
 
-          {actionError && <p className="mb-4 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{actionError}</p>}
+          {actionError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{actionError}</p>}
 
           {!sectionId ? null : rosterLoading ? (
             <LoadingState label="Loading roster…" />
@@ -111,10 +124,10 @@ export function TeacherLabBatchesPage() {
               {roster.map((s) => {
                 const current = assignments.find((a) => a.student_id === s.id);
                 return (
-                  <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-panel px-3 py-2 text-sm">
+                  <div key={s.id} className="glass-card flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm">
                     <div>
                       <p className="font-medium text-ink">{s.full_name || s.email}</p>
-                      <p className="text-xs text-inkmuted">{s.usn ?? s.email}</p>
+                      <p className="font-mono text-xs text-inkmuted">{s.usn ?? s.email}</p>
                     </div>
                     <select
                       value={current?.lab_batch_id ?? ""}
@@ -126,7 +139,7 @@ export function TeacherLabBatchesPage() {
                         }
                       }}
                       disabled={savingStudentId === s.id}
-                      className="rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink"
+                      className="rounded-xl border border-line bg-field px-2.5 py-1.5 text-xs text-ink focus:border-copper focus:outline-none"
                     >
                       <option value="">{current ? "Unassign (No batch)" : "Not assigned"}</option>
                       {batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabaseClient";
 import { useAuth } from "../../contexts/AuthContext";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { StatCard } from "../../components/ui/StatCard";
 import { LoadingState } from "../../components/ui/LoadingState";
 import { ErrorState } from "../../components/ui/ErrorState";
 import { EmptyState } from "../../components/ui/EmptyState";
@@ -99,8 +100,19 @@ export function StudentIaPage() {
   if (loading) return <LoadingState label="Loading your IA marks…" />;
 
   return (
-    <div>
-      <PageHeader title="Internal Assessment (IA)" subtitle="Your IA marks, as entered by your subject teachers." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Internal Assessment (IA)"
+          subtitle="Your IA marks, as entered by your subject teachers."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              IA Records
+            </span>
+          }
+        />
+      </div>
 
       {subjects.length === 0 ? (
         <EmptyState title="No subjects found" message="You don't appear to be enrolled in any subjects this semester yet." />
@@ -108,53 +120,51 @@ export function StudentIaPage() {
         <EmptyState title="No IA assessments configured yet." message="Your Super Admin hasn't configured any IA for your subjects yet." />
       ) : (
         <>
-          <div className="mb-6 grid grid-cols-3 gap-2">
-            <Stat label="Subjects" value={summary.configuredSubjects} />
-            <Stat label="Assessments" value={summary.totalAssessments} />
-            <Stat label="Completed" value={summary.completed} />
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <StatCard label="Subjects" value={summary.configuredSubjects} />
+            <StatCard label="Assessments" value={summary.totalAssessments} accent="copper" />
+            <StatCard label="Completed" value={summary.completed} accent="trace" />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {subjects.map((subject) => {
-              const subjAssessments = assessmentsBySubject.get(subject.id) ?? [];
-              if (subjAssessments.length === 0) return null;
-              return (
-                <div key={subject.id} className="rounded-lg border border-line bg-panel p-4">
-                  <p className="text-sm font-semibold text-ink">{subject.name}</p>
-                  {subject.code && <p className="font-mono text-xs text-inkmuted">{subject.code}</p>}
-                  <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                    {[1, 2, 3].map((n) => {
-                      const a = subjAssessments.find((x) => x.ia_number === n);
-                      const m = a ? markByAssessment.get(a.id) : undefined;
-                      return (
-                        <div key={n} className="rounded-md bg-paper p-2">
-                          <p className="text-[10px] uppercase tracking-wide text-inkmuted">IA {n}</p>
-                          {!a ? (
-                            <p className="mt-1 text-xs text-inkmuted">Not configured</p>
-                          ) : m ? (
-                            <p className="mt-1 text-sm font-medium text-ink">{m.marks_obtained} / {a.max_marks}</p>
-                          ) : (
-                            <p className="mt-1 text-xs text-inkmuted">Not entered yet</p>
-                          )}
-                        </div>
-                      );
-                    })}
+          <section className="glass-surface rounded-2xl p-4" aria-label="Subject IA marks">
+            <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+              Subject Breakdown
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {subjects.map((subject) => {
+                const subjAssessments = assessmentsBySubject.get(subject.id) ?? [];
+                if (subjAssessments.length === 0) return null;
+                return (
+                  <div key={subject.id} className="rounded-xl border border-line/85 bg-paper/60 p-3.5">
+                    <p className="text-sm font-semibold text-ink">{subject.name}</p>
+                    {subject.code && <p className="mt-0.5 font-mono text-[11px] text-inkmuted">{subject.code}</p>}
+                    <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                      {[1, 2, 3].map((n) => {
+                        const a = subjAssessments.find((x) => x.ia_number === n);
+                        const m = a ? markByAssessment.get(a.id) : undefined;
+                        return (
+                          <div key={n} className="rounded-xl border border-line/75 bg-panel/75 p-2.5">
+                            <p className="font-mono text-[10px] uppercase tracking-wider text-inkmuted">IA {n}</p>
+                            {!a ? (
+                              <p className="mt-1 text-[11px] text-inkmuted">Not configured</p>
+                            ) : m ? (
+                              <p className="mt-1 font-mono text-sm font-semibold text-copper-dark">
+                                {m.marks_obtained} / {a.max_marks}
+                              </p>
+                            ) : (
+                              <p className="mt-1 text-[11px] text-inkmuted">Not entered yet</p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </section>
         </>
       )}
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-lg border border-line bg-panel p-2.5 text-center">
-      <p className="font-display text-lg font-semibold text-ink">{value}</p>
-      <p className="text-[10px] uppercase tracking-wide text-inkmuted">{label}</p>
     </div>
   );
 }

@@ -39,36 +39,44 @@ export function SmartStudyPage() {
   const busy = initialLoading;
 
   return (
-    <div>
-      <PageHeader
-        title="Smart Study"
-        subtitle="A focused view of what needs your attention next."
-        action={
-          <button
-            type="button"
-            onClick={() => void load(true)}
-            disabled={busy}
-            aria-busy={refreshing}
-            title="Refresh"
-            className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper disabled:opacity-60"
-          >
-            {refreshing ? "Refreshing…" : "Refresh"}
-          </button>
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Smart Study"
+          subtitle="A focused view of what needs your attention next."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Adaptive Focus
+            </span>
+          }
+          action={
+            <button
+              type="button"
+              onClick={() => void load(true)}
+              disabled={busy}
+              aria-busy={refreshing}
+              title="Refresh"
+              className="inline-flex min-h-[40px] shrink-0 items-center rounded-xl border border-line bg-paper/70 px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper disabled:opacity-60"
+            >
+              {refreshing ? "Refreshing…" : "Refresh"}
+            </button>
+          }
+        />
+      </div>
 
       {recs !== null && !error && <AcademicSnapshot />}
 
       {recs === null && !error && <LoadingState label="Loading Smart Study…" />}
 
       {error && (
-        <div className="rounded-lg border border-danger/30 bg-danger/5 px-5 py-4" role="alert">
+        <div className="rounded-2xl border border-danger/35 bg-danger/10 px-5 py-4" role="alert">
           <p className="font-display text-sm font-semibold text-danger">Couldn't load Smart Study.</p>
-          <p className="mt-1 text-sm text-ink/80">Please try again.</p>
+          <p className="mt-1 text-sm text-ink/85">Please try again.</p>
           <button
             type="button"
             onClick={() => void load(recs !== null)}
-            className="mt-3 inline-flex min-h-[44px] items-center rounded-md border border-danger/40 px-4 py-2 text-sm font-medium text-danger hover:bg-danger/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-danger"
+            className="mt-3 inline-flex min-h-[40px] items-center rounded-xl border border-danger/40 bg-panel/70 px-4 py-2 text-sm font-medium text-danger hover:bg-danger/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-danger"
           >
             Retry
           </button>
