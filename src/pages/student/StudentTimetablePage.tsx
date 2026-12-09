@@ -110,7 +110,7 @@ export function StudentTimetablePage() {
     const teacher = teachers.find((t) => t.id === e.teacher_id);
     const batch = batches.find((b) => b.id === e.lab_batch_id);
 
-    if (e.block_type === "break") return <span className="font-semibold text-amber-800 dark:text-amber-300 text-xs">{e.label || "Break"}</span>;
+    if (e.block_type === "break") return <span className="font-semibold text-copper-dark text-xs">{e.label || "Break"}</span>;
     if (e.block_type === "activity" || e.block_type === "other") return <span className="font-bold text-xs text-ink leading-tight">{e.label || e.block_type}</span>;
 
     const subjectDisplay = subject ? (subject.code || subject.name) : (e.label || "—");
@@ -126,7 +126,7 @@ export function StudentTimetablePage() {
           </p>
         )}
         {e.room && (
-          <p className="mt-1 text-[10px] font-mono font-semibold text-copper-dark uppercase tracking-wider">
+          <p className="mt-1 rounded border border-copper/25 bg-copper-light/60 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-copper-dark uppercase tracking-wider">
             {e.room}
           </p>
         )}
@@ -139,121 +139,141 @@ export function StudentTimetablePage() {
 
   if (!sectionName) {
     return (
-      <div>
-        <PageHeader title="My Timetable" />
+      <div className="space-y-4">
+        <PageHeader
+          title="My Timetable"
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Schedule
+            </span>
+          }
+        />
         <EmptyState title="No section assigned yet" message="Once your Super Admin assigns you to a section, your timetable will appear here." />
       </div>
     );
   }
 
+  const batchName = myBatchId ? batches.find((b) => b.id === myBatchId)?.name ?? "" : "";
+
   return (
-    <div>
-      <PageHeader
-        title="My Timetable"
-        subtitle={`Section ${sectionName}${myBatchId ? ` · Batch ${batches.find((b) => b.id === myBatchId)?.name ?? ""}` : ""}`}
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="My Timetable"
+          subtitle={`Section ${sectionName}${batchName ? ` · Batch ${batchName}` : ""}`}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Weekly Schedule
+            </span>
+          }
+        />
+      </div>
 
       {visibleEntries.length === 0 ? (
         <EmptyState title="No timetable has been created for this section yet" message="Check back once your Super Admin sets up the schedule." />
       ) : (
         <>
           {/* Desktop / Tablet Official Academic Timetable Grid */}
-          <div className="hidden sm:block overflow-x-auto rounded-xl border border-line bg-panel shadow-xs">
-            <table className="w-full min-w-[1020px] border-collapse text-xs">
-              <thead>
-                <tr className="bg-paper/70">
-                  <th className="w-28 min-w-[100px] border-b border-r border-line p-2.5 text-center font-bold uppercase tracking-wider text-ink">
-                    DAY
-                  </th>
-                  {OFFICIAL_TIMETABLE_COLUMNS.map((col, idx) => {
-                    if (col.type === "break") {
+          <div className="hidden sm:block glass-surface overflow-hidden rounded-2xl">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[1020px] border-collapse text-xs">
+                <thead>
+                  <tr className="bg-paper/75">
+                    <th className="w-28 min-w-[100px] border-b border-r border-line p-2.5 text-center font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                      DAY
+                    </th>
+                    {OFFICIAL_TIMETABLE_COLUMNS.map((col, idx) => {
+                      if (col.type === "break") {
+                        return (
+                          <th
+                            key={col.label}
+                            className="w-24 min-w-[88px] border-b border-r border-copper/30 bg-copper-light/65 px-2 py-2 text-center select-none"
+                          >
+                            <div className="font-extrabold text-[11px] text-copper-dark uppercase tracking-widest">
+                              {col.label}
+                            </div>
+                            <div className="mt-0.5 text-[9px] font-mono font-bold leading-tight text-copper-dark/90">
+                              {formatTimeRange12(col.start, col.end)}
+                            </div>
+                          </th>
+                        );
+                      }
                       return (
                         <th
-                          key={col.label}
-                          className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/40 dark:border-amber-700/40 bg-amber-100/70 dark:bg-amber-950/40 p-2 text-center select-none"
+                          key={idx}
+                          className="min-w-[125px] border-b border-r border-line p-2 text-center"
                         >
-                          <div className="font-extrabold text-[11px] text-amber-950 dark:text-amber-200 uppercase tracking-widest">
-                            {col.label}
-                          </div>
-                          <div className="text-[9px] font-bold text-amber-900/90 dark:text-amber-300 whitespace-nowrap mt-0.5">
+                          <div className="font-mono text-[11px] font-semibold text-ink whitespace-nowrap">
                             {formatTimeRange12(col.start, col.end)}
+                          </div>
+                          <div className="text-[10px] font-medium text-inkmuted uppercase tracking-wider mt-0.5">
+                            {col.label}
                           </div>
                         </th>
                       );
-                    }
-                    return (
-                      <th
-                        key={idx}
-                        className="min-w-[125px] border-b border-r border-line p-2 text-center"
-                      >
-                        <div className="font-semibold text-ink whitespace-nowrap">
-                          {formatTimeRange12(col.start, col.end)}
-                        </div>
-                        <div className="text-[10px] font-medium text-inkmuted uppercase tracking-wider mt-0.5">
-                          {col.label}
-                        </div>
-                      </th>
-                    );
-                  })}
-                </tr>
-              </thead>
-              <tbody>
-                {DAYS.map((d, dayIdx) => (
-                  <tr key={d} className="hover:bg-paper/20 transition-colors">
-                    {/* Day Column */}
-                    <td className="border-b border-r border-line bg-paper/40 px-3 py-3 text-center font-bold text-xs text-ink uppercase tracking-wider whitespace-nowrap align-middle">
-                      {DAY_NAMES[d]}
-                    </td>
-
-                    {/* Slots */}
-                    {OFFICIAL_TIMETABLE_COLUMNS.map((col, colIdx) => {
-                      if (col.type === "break") {
-                        if (dayIdx === 0) {
-                          return (
-                            <td
-                              key={col.label}
-                              rowSpan={DAYS.length}
-                              className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/30 dark:border-amber-800/40 bg-amber-100/40 dark:bg-amber-950/25 text-center align-middle select-none p-0"
-                            >
-                              <div className="flex h-full flex-col items-center justify-center py-6">
-                                <span className="font-extrabold text-xs uppercase tracking-widest text-amber-950 dark:text-amber-200 [writing-mode:vertical-rl] rotate-180">
-                                  {col.label}
-                                </span>
-                              </div>
-                            </td>
-                          );
-                        }
-                        return null;
-                      }
-
-                      // Regular Period Slot with robust content-driven sizing
-                      const cellEntries = entriesForSlot(d, col.start, col.end);
-                      return (
-                        <td
-                          key={colIdx}
-                          className="min-w-[125px] max-w-[160px] border-b border-r border-line px-2 py-2.5 align-middle"
-                        >
-                          {cellEntries.length === 0 ? (
-                            <div className="min-h-[76px] w-full" />
-                          ) : (
-                            <div className="space-y-1.5">
-                              {cellEntries.map((e) => (
-                                <div
-                                  key={e.id}
-                                  className="w-full min-h-[76px] rounded-md border border-line bg-panel p-2 text-center flex flex-col justify-center items-center shadow-2xs"
-                                >
-                                  {describe(e)}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </td>
-                      );
                     })}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {DAYS.map((d, dayIdx) => (
+                    <tr key={d} className="hover:bg-paper/35 transition-colors">
+                      {/* Day Column */}
+                      <td className="border-b border-r border-line bg-paper/55 px-3 py-3 text-center font-mono font-bold text-xs text-ink uppercase tracking-wider whitespace-nowrap align-middle">
+                        {DAY_NAMES[d]}
+                      </td>
+
+                      {/* Slots */}
+                      {OFFICIAL_TIMETABLE_COLUMNS.map((col, colIdx) => {
+                        if (col.type === "break") {
+                          if (dayIdx === 0) {
+                            return (
+                              <td
+                                key={col.label}
+                                rowSpan={DAYS.length}
+                                className="w-24 min-w-[88px] border-b border-r border-copper/25 bg-copper-light/45 text-center align-middle select-none p-0"
+                              >
+                                <div className="flex h-full flex-col items-center justify-center py-6">
+                                  <span className="font-mono font-extrabold text-xs uppercase tracking-widest text-copper-dark [writing-mode:vertical-rl] rotate-180">
+                                    {col.label}
+                                  </span>
+                                </div>
+                              </td>
+                            );
+                          }
+                          return null;
+                        }
+
+                        // Regular Period Slot with robust content-driven sizing
+                        const cellEntries = entriesForSlot(d, col.start, col.end);
+                        return (
+                          <td
+                            key={colIdx}
+                            className="min-w-[125px] max-w-[160px] border-b border-r border-line px-2 py-2.5 align-middle"
+                          >
+                            {cellEntries.length === 0 ? (
+                              <div className="min-h-[76px] w-full" />
+                            ) : (
+                              <div className="space-y-1.5">
+                                {cellEntries.map((e) => (
+                                  <div
+                                    key={e.id}
+                                    className="w-full min-h-[76px] rounded-xl border border-line/85 bg-paper/70 p-2 text-center flex flex-col justify-center items-center"
+                                  >
+                                    {describe(e)}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Mobile Purpose-Built Day Timetable */}
@@ -291,17 +311,20 @@ function MobileDayView({
   return (
     <div className="sm:hidden">
       {/* Horizontal day selector (scrollable, accessible all 6 days, no clipping) */}
-      <div className="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar [-webkit-overflow-scrolling:touch]">
+      <div className="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar [-webkit-overflow-scrolling:touch]" role="tablist" aria-label="Select day">
         {days.map((d) => {
           const isActive = activeDay === d;
           return (
             <button
               key={d}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveDay(d)}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
                 isActive
-                  ? "bg-copper text-oncopper shadow-xs"
-                  : "border border-line bg-panel text-ink hover:border-copper/70"
+                  ? "bg-copper text-oncopper shadow-sm"
+                  : "glass-card text-ink hover:border-copper/70"
               }`}
             >
               {DAY_NAMES[d]}
@@ -311,22 +334,22 @@ function MobileDayView({
       </div>
 
       {/* Vertical period list */}
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {OFFICIAL_TIMETABLE_COLUMNS.map((col, idx) => {
-          // Compact high-contrast break strip
+          // Compact high-contrast break strip using theme tokens
           if (col.type === "break") {
             return (
               <div
                 key={idx}
-                className="flex items-center justify-between rounded-md border border-amber-300/60 dark:border-amber-700/60 bg-amber-100/70 dark:bg-amber-950/40 px-3 py-1.5 text-xs font-bold text-amber-950 dark:text-amber-200 shadow-2xs"
+                className="flex items-center justify-between rounded-xl border border-copper/35 bg-copper-light/70 px-3 py-2 text-xs font-bold text-copper-dark"
               >
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
-                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-amber-950 dark:text-amber-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-copper-dark">
                     {col.label}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-amber-900 dark:text-amber-300">
+                <span className="font-mono text-[11px] font-semibold text-copper-dark">
                   {formatTimeRange12(col.start, col.end)}
                 </span>
               </div>
@@ -340,12 +363,12 @@ function MobileDayView({
             return (
               <div
                 key={idx}
-                className="rounded-md border border-dashed border-line/60 bg-paper/30 px-3 py-1.5 text-xs"
+                className="rounded-xl border border-dashed border-line/75 bg-paper/45 px-3 py-2 text-xs"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs text-ink/80">P{col.periodNumber}</span>
-                    <span className="text-[11px] text-inkmuted/70 italic">Free</span>
+                    <span className="font-mono font-bold text-xs text-ink/80">P{col.periodNumber}</span>
+                    <span className="text-[11px] text-inkmuted italic">Free</span>
                   </div>
                   <span className="font-mono text-[10px] text-inkmuted">
                     {formatTimeRange12(col.start, col.end)}
@@ -357,7 +380,7 @@ function MobileDayView({
 
           // Single-level compact period card with optimized density
           return (
-            <div key={idx} className="space-y-1">
+            <div key={idx} className="space-y-1.5">
               {cellEntries.map((e) => {
                 const subject = subjects.find((s) => s.id === e.subject_id);
                 const teacher = teachers.find((t) => t.id === e.teacher_id);
@@ -367,12 +390,12 @@ function MobileDayView({
                 return (
                   <div
                     key={e.id}
-                    className="rounded-md border border-line bg-panel px-3 py-2 shadow-2xs"
+                    className="glass-card rounded-xl px-3.5 py-2.5"
                   >
-                    <div className="flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-xs text-ink">P{col.periodNumber}</span>
-                        <span className="font-bold text-xs text-ink tracking-tight">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="shrink-0 rounded-md bg-paper/80 px-1.5 py-0.5 font-mono font-bold text-[11px] text-ink">P{col.periodNumber}</span>
+                        <span className="truncate font-bold text-xs text-ink tracking-tight">
                           {subjectDisplay}
                           {batch ? (
                             <span className="text-[11px] text-copper-dark font-normal"> · {batch.name}</span>
@@ -384,12 +407,12 @@ function MobileDayView({
                       </span>
                     </div>
 
-                    <div className="mt-1 flex items-center justify-between text-[11px] text-inkmuted">
-                      <div className="truncate pr-2">
+                    <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-inkmuted">
+                      <div className="truncate">
                         {teacher ? (teacher.full_name || teacher.email) : "—"}
                       </div>
                       {e.room && (
-                        <div className="font-mono font-semibold text-copper-dark shrink-0">
+                        <div className="shrink-0 rounded border border-copper/25 bg-copper-light/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-copper-dark">
                           {e.room}
                         </div>
                       )}

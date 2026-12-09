@@ -22,12 +22,12 @@ export function RecommendationCard({ rec, now }: { rec: SmartStudyRecommendation
   const due = dueInfo(rec.due_at, rec.category, now);
 
   return (
-    <li className={`rounded-lg border border-l-4 border-line bg-panel p-4 ${EDGE[rec.priority]}`}>
+    <li className={`glass-card rounded-2xl border-l-4 p-4 sm:p-5 ${EDGE[rec.priority]}`}>
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${PRIORITY_BADGE[rec.priority]}`}>
+        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wide ${PRIORITY_BADGE[rec.priority]}`}>
           {PRIORITY_LABEL[rec.priority]}
         </span>
-        <span className="inline-flex items-center rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-inkmuted">
+        <span className="inline-flex items-center rounded-full border border-line bg-paper/70 px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">
           {CATEGORY_LABEL[rec.category]}
         </span>
         {rec.subject_name && (
@@ -35,8 +35,8 @@ export function RecommendationCard({ rec, now }: { rec: SmartStudyRecommendation
         )}
       </div>
 
-      <h3 className="mt-2 break-words font-display text-base font-semibold text-ink">{rec.title}</h3>
-      <p className="mt-1 break-words text-sm text-ink/80">{rec.reason}</p>
+      <h3 className="mt-2.5 break-words font-display text-base font-semibold text-ink">{rec.title}</h3>
+      <p className="mt-1 break-words text-sm leading-relaxed text-ink/85">{rec.reason}</p>
 
       {due && (
         <p className="mt-2 break-words text-xs text-inkmuted">
@@ -49,7 +49,7 @@ export function RecommendationCard({ rec, now }: { rec: SmartStudyRecommendation
       {route && (
         <Link
           to={route}
-          className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:w-auto"
+          className="mt-3.5 inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:w-auto"
         >
           {ACTION_LABEL[rec.action_type]} →
         </Link>

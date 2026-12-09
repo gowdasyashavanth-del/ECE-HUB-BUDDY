@@ -193,8 +193,19 @@ export function MyStudentsPage() {
   if (!sections) return <LoadingState label="Loading your sections…" />;
 
   return (
-    <div>
-      <PageHeader title="My Students" subtitle="Manage the rosters for the sections you're assigned to teach." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="My Students"
+          subtitle="Manage the rosters for the sections you're assigned to teach."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Section Rosters
+            </span>
+          }
+        />
+      </div>
 
       {sections.length === 0 ? (
         <EmptyState
@@ -202,7 +213,7 @@ export function MyStudentsPage() {
           message="Your Super Admin hasn't assigned you to any section yet."
         />
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {sections.map((group) => (
             <SectionCard
               key={group.section_id}
@@ -241,20 +252,20 @@ function SectionCard({
   onAssignClick: () => void;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-panel p-5">
+    <div className="glass-surface rounded-2xl p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-ink">Section {group.section_name}</h2>
-          <p className="mt-0.5 text-sm text-inkmuted">
+          <p className="mt-0.5 font-mono text-xs text-inkmuted">
             {group.semester_number ? `Semester ${group.semester_number}` : "—"}
             {group.program_name ? ` • ${group.program_name}` : ""}
           </p>
           {group.subject_names.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               {group.subject_names.map((name) => (
                 <span
                   key={name}
-                  className="rounded-full bg-copper-light px-2.5 py-0.5 text-xs font-medium text-copper-dark"
+                  className="rounded-full border border-copper/25 bg-copper-light/70 px-2.5 py-0.5 text-xs font-medium text-copper-dark"
                 >
                   {name}
                 </span>
@@ -264,7 +275,7 @@ function SectionCard({
         </div>
         <button
           onClick={onAssignClick}
-          className="shrink-0 rounded-md bg-copper px-3.5 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+          className="shrink-0 rounded-xl bg-copper px-3.5 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
         >
           + Assign Student
         </button>
@@ -364,20 +375,20 @@ function AssignStudentDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="assign-student-title"
-        className="relative w-full max-w-md rounded-xl border border-line bg-panel p-5 shadow-xl"
+        className="glass-surface relative w-full max-w-md rounded-2xl p-5 shadow-xl"
       >
         <h2 id="assign-student-title" className="font-display text-lg font-semibold text-ink">
           Assign Student
         </h2>
 
-        <p className="mt-3 text-xs font-medium uppercase tracking-wide text-inkmuted">Section</p>
+        <p className="mt-3 font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">Section</p>
         <p className="text-sm text-ink">
           {group.semester_number ? `Semester ${group.semester_number} • ` : ""}
           {group.program_name ? `${group.program_name} • ` : ""}
           Section {group.section_name}
         </p>
 
-        <label htmlFor="student-search" className="mt-4 block text-xs font-medium uppercase tracking-wide text-inkmuted">
+        <label htmlFor="student-search" className="mt-4 block font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">
           Student
         </label>
         <input
@@ -389,7 +400,7 @@ function AssignStudentDialog({
             setQuery(e.target.value);
             setSelected(null);
           }}
-          className="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+          className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
         />
 
         {searchError && <p className="mt-2 text-sm text-danger">{searchError}</p>}

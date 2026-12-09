@@ -107,7 +107,7 @@ export function TeacherTimetablePage() {
     const teacher = teachers.find((t) => t.id === e.teacher_id);
     const batch = batches.find((b) => b.id === e.lab_batch_id);
 
-    if (e.block_type === "break") return <span className="font-semibold text-amber-800 dark:text-amber-300 text-xs">{e.label || "Break"}</span>;
+    if (e.block_type === "break") return <span className="font-semibold text-copper-dark text-xs">{e.label || "Break"}</span>;
     if (e.block_type === "activity" || e.block_type === "other") return <span className="font-bold text-xs text-ink leading-tight">{e.label || e.block_type}</span>;
 
     const isMine = e.teacher_id === profile?.id;
@@ -136,14 +136,25 @@ export function TeacherTimetablePage() {
   if (loading) return <LoadingState label="Loading your timetable…" />;
 
   return (
-    <div>
-      <PageHeader title="My Timetable" subtitle="Official section schedule grid with your assigned periods highlighted." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="My Timetable"
+          subtitle="Official section schedule grid with your assigned periods highlighted."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Schedule
+            </span>
+          }
+        />
+      </div>
 
       {sections.length === 0 ? (
         <EmptyState title="No timetable entries are assigned to you yet" message="Once you're assigned to a section and subject, your schedule will appear here." />
       ) : (
         <>
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             {sections.map((s) => (
               <button
                 key={s.id}
@@ -151,7 +162,7 @@ export function TeacherTimetablePage() {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   activeSection === s.id
                     ? "bg-copper text-oncopper shadow-xs"
-                    : "border border-line text-ink bg-panel hover:border-copper"
+                    : "border border-line text-ink bg-panel/70 hover:border-copper"
                 }`}
               >
                 Section {s.name}
@@ -164,8 +175,8 @@ export function TeacherTimetablePage() {
           ) : (
             <>
               {/* Desktop / Tablet Official Academic Timetable Grid */}
-              <div className="hidden sm:block overflow-x-auto rounded-xl border border-line bg-panel shadow-xs">
-                <table className="w-full min-w-[1020px] border-collapse text-xs">
+              <div className="glass-surface hidden sm:block overflow-x-auto rounded-2xl shadow-xs">
+                <table className="w-full min-w-[1060px] border-collapse text-xs">
                   <thead>
                     <tr className="bg-paper/70">
                       <th className="w-28 min-w-[100px] border-b border-r border-line p-2.5 text-center font-bold uppercase tracking-wider text-ink">
@@ -176,12 +187,12 @@ export function TeacherTimetablePage() {
                           return (
                             <th
                               key={col.label}
-                              className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/40 dark:border-amber-700/40 bg-amber-100/70 dark:bg-amber-950/40 p-2 text-center select-none"
+                              className="w-24 min-w-[92px] border-b border-r border-copper/25 bg-copper-light/40 p-2 text-center select-none"
                             >
-                              <div className="font-extrabold text-[11px] text-amber-950 dark:text-amber-200 uppercase tracking-widest">
+                              <div className="font-extrabold text-[11px] text-copper-dark uppercase tracking-widest">
                                 {col.label}
                               </div>
-                              <div className="text-[9px] font-bold text-amber-900/90 dark:text-amber-300 whitespace-nowrap mt-0.5">
+                              <div className="text-[9px] font-bold text-inkmuted leading-tight mt-0.5">
                                 {formatTimeRange12(col.start, col.end)}
                               </div>
                             </th>
@@ -219,10 +230,10 @@ export function TeacherTimetablePage() {
                                 <td
                                   key={col.label}
                                   rowSpan={DAYS.length}
-                                  className="w-16 min-w-[56px] max-w-[64px] border-b border-r border-amber-300/30 dark:border-amber-800/40 bg-amber-100/40 dark:bg-amber-950/25 text-center align-middle select-none p-0"
+                                  className="w-24 min-w-[92px] border-b border-r border-copper/20 bg-copper-light/25 text-center align-middle select-none p-0"
                                 >
                                   <div className="flex h-full flex-col items-center justify-center py-6">
-                                    <span className="font-extrabold text-xs uppercase tracking-widest text-amber-950 dark:text-amber-200 [writing-mode:vertical-rl] rotate-180">
+                                    <span className="font-extrabold text-xs uppercase tracking-widest text-copper-dark [writing-mode:vertical-rl] rotate-180">
                                       {col.label}
                                     </span>
                                   </div>
@@ -336,15 +347,15 @@ function MobileDayView({
             return (
               <div
                 key={idx}
-                className="flex items-center justify-between rounded-md border border-amber-300/60 dark:border-amber-700/60 bg-amber-100/70 dark:bg-amber-950/40 px-3 py-1.5 text-xs font-bold text-amber-950 dark:text-amber-200 shadow-2xs"
+                className="flex items-center justify-between rounded-xl border border-copper/25 bg-copper-light/35 px-3 py-1.5 text-xs font-bold text-copper-dark shadow-2xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
-                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-amber-950 dark:text-amber-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-copper" />
+                  <span className="uppercase tracking-wider text-[11px] font-extrabold text-copper-dark">
                     {col.label}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-amber-900 dark:text-amber-300">
+                <span className="font-mono text-[11px] font-semibold text-inkmuted">
                   {formatTimeRange12(col.start, col.end)}
                 </span>
               </div>

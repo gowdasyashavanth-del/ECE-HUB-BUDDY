@@ -57,15 +57,24 @@ export function ResultsViewer() {
   }, [rows, debouncedSearch]);
 
   return (
-    <div>
-      <PageHeader title="Results" subtitle={isAdmin ? "Platform-wide test results." : "Results for your assigned subjects."} />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Results"
+          subtitle={isAdmin ? "Platform-wide test results." : "Results for your assigned subjects."}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Assessment Results
+            </span>
+          }
+        />
 
-      <div className="mb-4">
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by student or test…"
-          className="w-full max-w-sm rounded-md border border-line bg-panel px-3 py-2 text-sm focus:border-copper focus:outline-none"
+          className="w-full max-w-sm rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
         />
       </div>
 
@@ -76,10 +85,10 @@ export function ResultsViewer() {
       )}
 
       {!error && filtered && filtered.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+        <div className="glass-surface overflow-x-auto rounded-2xl">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-paper">
+              <tr className="border-b border-line bg-paper/60">
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Student</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Test</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Subject</th>

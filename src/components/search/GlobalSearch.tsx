@@ -39,11 +39,11 @@ export function GlobalSearch() {
         onClick={() => setOpen(true)}
         aria-label="Search ECE Hub Buddy"
         aria-haspopup="dialog"
-        className="hidden items-center gap-2 rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-inkmuted hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper md:flex md:w-64 lg:w-80"
+        className="hidden min-w-0 max-w-full items-center gap-2 rounded-md border border-line bg-paper px-3 py-1.5 text-sm text-inkmuted hover:border-copper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper md:flex md:w-64 lg:w-80"
       >
         <SearchIcon />
-        <span className="flex-1 text-left">Search ECE Hub Buddy…</span>
-        <kbd className="rounded border border-line px-1.5 font-mono text-[10px]">Ctrl K</kbd>
+        <span className="min-w-0 flex-1 truncate text-left">Search ECE Hub Buddy…</span>
+        <kbd className="shrink-0 whitespace-nowrap rounded border border-line px-1.5 font-mono text-[10px]">Ctrl K</kbd>
       </button>
       <button
         type="button"

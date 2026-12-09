@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabaseClient";
 import { useAuth } from "../../contexts/AuthContext";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { StatCard as UiStatCard } from "../../components/ui/StatCard";
 import { LoadingState } from "../../components/ui/LoadingState";
 import { ErrorState } from "../../components/ui/ErrorState";
 import { Bar, BarRow, Card, Empty, MiniBars, StatCard } from "../../components/analytics/analyticsUi";
@@ -115,11 +116,22 @@ export function StudentAnalyticsPage() {
   const trend = [...recent].reverse().map((r) => ({ label: r.title ?? "Test", value: pctOf(r.score, r.total) }));
 
   return (
-    <div>
-      <PageHeader title="Academic Analytics" subtitle="Your own progress, results and upcoming work — computed from your real activity." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Academic Analytics"
+          subtitle="Your own progress, results and upcoming work — computed from your real activity."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Telemetry
+            </span>
+          }
+        />
+      </div>
 
       {sideErrors.length > 0 && (
-        <p className="mb-4 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">
+        <p className="rounded-2xl border border-danger/35 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
           Some sections couldn't be loaded: {sideErrors.join(" ")} <button className="underline" onClick={retry}>Retry</button>
         </p>
       )}
@@ -128,22 +140,24 @@ export function StudentAnalyticsPage() {
 
       {!noSubjects && (
         <>
-          <Card title="Overall progress" subtitle="Average of your topic progress across all subjects this semester (same calculation as your dashboard).">
-            <div className="flex items-end justify-between gap-3">
+          <section className="glass-surface rounded-2xl p-4 sm:p-5" aria-label="Overall progress">
+            <h2 className="font-display text-base font-semibold text-ink">Overall progress</h2>
+            <p className="mb-3 text-xs text-inkmuted">Average of your topic progress across all subjects this semester (same calculation as your dashboard).</p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <p className="font-display text-4xl font-semibold text-ink">{summary.overall_progress_pct}%</p>
               <p className="text-sm text-inkmuted">
                 {summary.content_completed} of {summary.content_total} published content item{summary.content_total === 1 ? "" : "s"} completed
               </p>
             </div>
-            <div className="mt-2"><Bar pct={summary.overall_progress_pct} label="Overall progress" /></div>
+            <div className="mt-2.5"><Bar pct={summary.overall_progress_pct} label="Overall progress" /></div>
             {summary.content_completed === 0 && <p className="mt-2 text-sm text-inkmuted">No completed content yet.</p>}
-          </Card>
+          </section>
 
-          <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-            <StatCard label="XP" value={summary.xp ?? 0} />
-            <StatCard label="Streak" value={`${summary.streak ?? 0} day${(summary.streak ?? 0) === 1 ? "" : "s"}`} />
-            <StatCard label="Tests attempted" value={`${summary.tests_available_attempted} / ${summary.tests_available}`} hint="of tests currently available" />
-            <StatCard label="Achievements" value={summary.achievements_count} />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <UiStatCard label="XP" value={summary.xp ?? 0} accent="copper" />
+            <UiStatCard label="Streak" value={`${summary.streak ?? 0} day${(summary.streak ?? 0) === 1 ? "" : "s"}`} accent="copper" />
+            <UiStatCard label="Tests attempted" value={`${summary.tests_available_attempted} / ${summary.tests_available}`} hint="of tests currently available" />
+            <UiStatCard label="Achievements" value={summary.achievements_count} accent="trace" />
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">

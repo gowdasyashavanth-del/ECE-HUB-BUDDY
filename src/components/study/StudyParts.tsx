@@ -27,7 +27,7 @@ export function ProgressBar({ pct, label }: { pct: number; label: string }) {
 
 export function SectionCard({ id, icon, title, children }: { id?: string; icon: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mb-5 scroll-mt-20 rounded-lg border border-line bg-panel p-4">
+    <section id={id} className="glass-surface mb-4 scroll-mt-20 rounded-2xl p-4 sm:p-5">
       <h2 className="mb-3 font-display text-base font-semibold text-ink">
         <span aria-hidden="true">{icon}</span> {title}
       </h2>

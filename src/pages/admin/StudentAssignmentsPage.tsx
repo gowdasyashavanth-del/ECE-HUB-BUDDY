@@ -161,14 +161,22 @@ export function StudentAssignmentsPage() {
     await Promise.all([loadAll(), loadStudentHistory(studentId)]);
   }
 
-  const selectClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const selectClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
 
   return (
-    <div>
-      <PageHeader
-        title="Student Academic Assignments"
-        subtitle="Assign or reassign a student to Academic Year → Regulation → Program → Semester → Section. Past assignments are preserved as history, never overwritten."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Student Academic Assignments"
+          subtitle="Assign or reassign a student to Academic Year → Regulation → Program → Semester → Section. Past assignments are preserved as history, never overwritten."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Student Placement
+            </span>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading assignment data…" />}
@@ -182,8 +190,8 @@ export function StudentAssignmentsPage() {
 
       {!loading && !loadError && students.length > 0 && years.length > 0 && (
         <>
-          <div className="mb-6 rounded-lg border border-line bg-panel p-4">
-            <label className="block text-xs font-medium text-inkmuted">Student</label>
+          <div className="glass-surface rounded-2xl p-4 sm:p-5">
+            <label className="block font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">Student</label>
             <select value={studentId} onChange={(e) => setStudentId(e.target.value)} className={selectClass}>
               <option value="">Select a student…</option>
               {students.map((s) => <option key={s.id} value={s.id}>{s.full_name || s.email}</option>)}
@@ -192,12 +200,12 @@ export function StudentAssignmentsPage() {
 
           {studentId && (
             <>
-              <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+              <div className="glass-surface rounded-2xl p-4 sm:p-5">
                 <p className="mb-1 font-display text-sm font-semibold text-ink">Current assignment</p>
                 {currentAssignment ? (
-                  <div className="mt-2 flex items-center justify-between">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <p className="font-mono text-xs text-ink">{breadcrumbFor(currentAssignment)}</p>
-                    <button onClick={handleRemove} className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger">
+                    <button onClick={handleRemove} className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger">
                       Remove
                     </button>
                   </div>
@@ -207,12 +215,12 @@ export function StudentAssignmentsPage() {
               </div>
 
               {rowError && (
-                <div className="mb-4">
+                <div>
                   <ErrorState message={rowError} onRetry={() => setRowError(null)} />
                 </div>
               )}
 
-              <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+              <div className="glass-surface rounded-2xl p-4 sm:p-5">
                 <p className="mb-3 font-display text-sm font-semibold text-ink">
                   {currentAssignment ? "Reassign" : "Assign"}
                 </p>

@@ -364,23 +364,31 @@ export function ContentManager() {
     window.open(data.signedUrl, "_blank", "noreferrer");
   }
 
-  const selectClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
-  const ghostBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper hover:text-copper-dark";
-  const dangerBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger";
+  const selectClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const ghostBtn = "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark";
+  const dangerBtn = "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger";
 
   if (!profile) return null;
 
   return (
-    <div>
-      <PageHeader
-        title="Content"
-        subtitle={isAdmin ? "Manage notes, videos, documents, links, assignments and quizzes across all subjects." : "Manage content for the subjects you're assigned to."}
-        action={
-          <button onClick={openCreate} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark">
-            + Add Content
-          </button>
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Content"
+          subtitle={isAdmin ? "Manage notes, videos, documents, links, assignments and quizzes across all subjects." : "Manage content for the subjects you're assigned to."}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Curriculum Content
+            </span>
+          }
+          action={
+            <button onClick={openCreate} className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark">
+              + Add Content
+            </button>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading content…" />}
@@ -394,8 +402,8 @@ export function ContentManager() {
 
       {!loading && !loadError && subjects.length > 0 && (
         <>
-          <div className="mb-4">
-            <label className="block text-xs font-medium text-inkmuted">Filter by subject</label>
+          <div className="glass-surface rounded-2xl p-4">
+            <label className="block font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">Filter by subject</label>
             <select value={filterSubjectId} onChange={(e) => setFilterSubjectId(e.target.value)} className={`${selectClass} max-w-xs`}>
               <option value="">All subjects</option>
               {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -403,7 +411,7 @@ export function ContentManager() {
           </div>
 
           {formOpen && (
-            <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+            <div className="glass-surface rounded-2xl p-5">
               <p className="mb-3 font-display text-sm font-semibold text-ink">{editingId ? "Edit Content" : "New Content"}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
@@ -510,10 +518,10 @@ export function ContentManager() {
           )}
 
           {visibleRows.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+            <div className="glass-surface overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-line bg-paper">
+                  <tr className="border-b border-line bg-paper/60">
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Title</th>
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Type</th>
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Subject · Unit · Topic</th>

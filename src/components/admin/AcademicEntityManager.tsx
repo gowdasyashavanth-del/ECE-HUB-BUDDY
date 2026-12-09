@@ -186,33 +186,41 @@ export function AcademicEntityManager({ config }: { config: EntityConfig }) {
   }
 
   const ghostBtnClass =
-    "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper hover:text-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+    "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
   const dangerBtnClass =
-    "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger";
+    "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger";
 
   return (
-    <div>
-      <PageHeader
-        title={config.titlePlural}
-        subtitle={config.subtitle}
-        action={
-          <button
-            onClick={openCreateForm}
-            className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
-          >
-            + Add {config.titleSingular}
-          </button>
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title={config.titlePlural}
+          subtitle={config.subtitle}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Academic Entity
+            </span>
+          }
+          action={
+            <button
+              onClick={openCreateForm}
+              className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+            >
+              + Add {config.titleSingular}
+            </button>
+          }
+        />
+      </div>
 
       {rowActionError && (
-        <div className="mb-4">
+        <div>
           <ErrorState message={rowActionError} onRetry={() => setRowActionError(null)} />
         </div>
       )}
 
       {formOpen && (
-        <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+        <div className="glass-surface rounded-2xl p-5">
           <p className="mb-3 font-display text-sm font-semibold text-ink">
             {editingId ? `Edit ${config.titleSingular}` : `New ${config.titleSingular}`}
           </p>
@@ -223,7 +231,7 @@ export function AcademicEntityManager({ config }: { config: EntityConfig }) {
                 <select
                   value={form[p.key] ?? ""}
                   onChange={(e) => setForm((f) => ({ ...f, [p.key]: e.target.value }))}
-                  className="mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
                 >
                   <option value="">Select {p.label}…</option>
                   {(parentOptions[p.key] ?? []).map((opt) => (
@@ -249,7 +257,7 @@ export function AcademicEntityManager({ config }: { config: EntityConfig }) {
                   max={f.max}
                   placeholder={f.placeholder}
                   onChange={(e) => setForm((s) => ({ ...s, [f.key]: e.target.value }))}
-                  className="mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
                 />
               </div>
             ))}
@@ -293,10 +301,10 @@ export function AcademicEntityManager({ config }: { config: EntityConfig }) {
       )}
 
       {!loadError && rows !== null && rows.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+        <div className="glass-surface overflow-x-auto rounded-2xl">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-paper">
+              <tr className="border-b border-line bg-paper/60">
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">
                   {config.titleSingular}
                 </th>

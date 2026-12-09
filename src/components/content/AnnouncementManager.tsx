@@ -295,18 +295,26 @@ export function AnnouncementManager() {
     setRows((prev) => prev.filter((r) => r.id !== row.id));
   }
 
-  const inputClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
-  const dangerBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger";
+  const inputClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const dangerBtn = "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger";
 
   if (!profile) return null;
 
   return (
-    <div>
-      <PageHeader
-        title="Announcements"
-        subtitle={isAdmin ? "Post announcements at any scope, from platform-wide down to a single section." : "Post announcements for the sections you're assigned to."}
-        action={<button onClick={openCreate} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark">+ New Announcement</button>}
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Announcements"
+          subtitle={isAdmin ? "Post announcements at any scope, from platform-wide down to a single section." : "Post announcements for the sections you're assigned to."}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Broadcasts
+            </span>
+          }
+          action={<button onClick={openCreate} className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark">+ New Announcement</button>}
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading announcements…" />}
@@ -318,7 +326,7 @@ export function AnnouncementManager() {
       {!loading && !loadError && (isAdmin || teacherSections.length > 0) && (
         <>
           {formOpen && (
-            <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+            <div className="glass-surface rounded-2xl p-5">
               <p className="mb-3 font-display text-sm font-semibold text-ink">New Announcement</p>
 
               {isAdmin ? (
@@ -446,10 +454,10 @@ export function AnnouncementManager() {
           {rows.length > 0 && (
             <div className="space-y-3">
               {rows.map((row) => (
-                <div key={row.id} className="rounded-lg border border-line bg-panel p-4">
+                <div key={row.id} className="glass-card rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-ink">{row.title}</p>
+                      <p className="font-display text-sm font-semibold text-ink">{row.title}</p>
                       <p className="mt-1 whitespace-pre-wrap text-sm text-inkmuted">{row.body}</p>
                       {row.image_url && (
                         <div className="mt-3 max-w-sm">

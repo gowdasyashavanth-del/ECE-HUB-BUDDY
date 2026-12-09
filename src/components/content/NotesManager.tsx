@@ -403,25 +403,33 @@ export function NotesManager() {
     window.open(data.signedUrl, "_blank", "noreferrer");
   }
 
-  const selectClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
-  const ghostBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper hover:text-copper-dark";
-  const dangerBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger";
+  const selectClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const ghostBtn = "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark";
+  const dangerBtn = "rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger";
 
   if (!profile) return null;
 
   return (
-    <div>
-      <PageHeader
-        title="Notes"
-        subtitle={isAdmin ? "Manage PDF notes across every section and subject." : "Manage PDF notes for the sections/subjects you're authorized for."}
-        action={
-          sectionsForPicker.length > 0 ? (
-            <button onClick={openCreate} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark">
-              + Add Note
-            </button>
-          ) : undefined
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Notes"
+          subtitle={isAdmin ? "Manage PDF notes across every section and subject." : "Manage PDF notes for the sections/subjects you're authorized for."}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Study Materials
+            </span>
+          }
+          action={
+            sectionsForPicker.length > 0 ? (
+              <button onClick={openCreate} className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark">
+                + Add Note
+              </button>
+            ) : undefined
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading notes…" />}
@@ -435,8 +443,8 @@ export function NotesManager() {
 
       {!loading && !loadError && sectionsForPicker.length > 0 && (
         <>
-          <div className="mb-4">
-            <label className="block text-xs font-medium text-inkmuted">Filter by section</label>
+          <div className="glass-surface rounded-2xl p-4">
+            <label className="block font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">Filter by section</label>
             <select value={filterSectionId} onChange={(e) => setFilterSectionId(e.target.value)} className={`${selectClass} max-w-xs`}>
               <option value="">All sections</option>
               {sectionsForPicker.map((s) => <option key={s.id} value={s.id}>{sectionLabel(s.id)}</option>)}
@@ -444,7 +452,7 @@ export function NotesManager() {
           </div>
 
           {formOpen && (
-            <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+            <div className="glass-surface rounded-2xl p-5">
               <p className="mb-3 font-display text-sm font-semibold text-ink">{editingId ? "Replace / Edit Note" : "New Note"}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
@@ -574,10 +582,10 @@ export function NotesManager() {
           )}
 
           {visibleNotes.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+            <div className="glass-surface overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-line bg-paper">
+                  <tr className="border-b border-line bg-paper/60">
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Title</th>
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Section</th>
                     <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Subject · Chapter</th>

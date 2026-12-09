@@ -265,15 +265,25 @@ export function AdminIaPage() {
   if (loading) return <LoadingState label="Loading IA data…" />;
 
   return (
-    <div>
-      <PageHeader title="IA Management" subtitle="Configure IA assessments and review or correct marks across the institution." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="IA Management"
+          subtitle="Configure IA assessments and review or correct marks across the institution."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              IA Grading
+            </span>
+          }
+        />
 
-      <div className="mb-4 flex gap-2">
-        <button onClick={() => setTab("configuration")} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === "configuration" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>Configuration</button>
-        <button onClick={() => setTab("marks")} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === "marks" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>Marks</button>
-      </div>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <button onClick={() => setTab("configuration")} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${tab === "configuration" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>Configuration</button>
+          <button onClick={() => setTab("marks")} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${tab === "marks" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>Marks</button>
+        </div>
 
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <select value={yearId} onChange={(e) => { setYearId(e.target.value); setSemId(""); setSectionId(""); }} className={selectCls}>
           <option value="">Year</option>
           {years.map((y) => <option key={y.id} value={y.id}>{y.name}</option>)}
@@ -305,8 +315,9 @@ export function AdminIaPage() {
           </>
         )}
       </div>
+      </div>
 
-      {rowError && <p className="mb-3 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
+      {rowError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{rowError}</p>}
 
       {tab === "configuration" ? (
         configSubjects.length === 0 ? (
@@ -420,13 +431,13 @@ export function AdminIaPage() {
   );
 }
 
-const selectCls = "rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink";
+const selectCls = "rounded-xl border border-line bg-field px-2.5 py-2 text-xs text-ink focus:border-copper focus:outline-none";
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border border-line bg-panel p-2.5 text-center">
+    <div className="glass-card rounded-2xl p-3 text-center">
       <p className="font-display text-lg font-semibold text-ink">{value}</p>
-      <p className="text-[10px] uppercase tracking-wide text-inkmuted">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-wide text-inkmuted">{label}</p>
     </div>
   );
 }

@@ -83,19 +83,32 @@ export function TeacherCrPage() {
   if (sectionsStatus !== "ready") return <LoadingState label="Loading your class-teacher sections…" />;
 
   return (
-    <div>
-      <PageHeader title="CR1 / CR2" subtitle="Assign or change class representatives for your own section." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="CR1 / CR2"
+          subtitle="Assign or change class representatives for your own section."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Class Teacher Ops
+            </span>
+          }
+        />
+      </div>
 
       {sections.length === 0 ? (
         <EmptyState title="You're not a Class Teacher yet" message="This page is only for sections where you're assigned as Class Teacher." />
       ) : (
         <>
-          <select value={sectionId} onChange={(e) => selectSection(e.target.value)} className="mb-4 rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink">
-            <option value="">Select section</option>
-            {sections.map((s) => <option key={s.id} value={s.id}>Section {s.name}</option>)}
-          </select>
+          <div className="glass-surface rounded-2xl p-4">
+            <select value={sectionId} onChange={(e) => selectSection(e.target.value)} className="rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none">
+              <option value="">Select section</option>
+              {sections.map((s) => <option key={s.id} value={s.id}>Section {s.name}</option>)}
+            </select>
+          </div>
 
-          {actionError && <p className="mb-4 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{actionError}</p>}
+          {actionError && <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{actionError}</p>}
 
           {!sectionId ? null : rosterLoading ? (
             <LoadingState label="Loading roster…" />
@@ -107,15 +120,15 @@ export function TeacherCrPage() {
                 const current = crRows.find((r) => r.designation === designation);
                 const currentStudent = current ? roster.find((s) => s.id === current.student_id) : null;
                 return (
-                  <div key={designation} className="rounded-lg border border-line bg-panel p-4">
+                  <div key={designation} className="glass-surface rounded-2xl p-4">
                     <p className="font-display text-sm font-semibold text-ink">{designation}</p>
                     {current ? (
-                      <div className="mt-2 flex items-center justify-between">
+                      <div className="mt-2 flex items-center justify-between gap-2">
                         <div>
                           <p className="text-sm text-ink">{currentStudent?.full_name ?? "Unknown student"}</p>
                           <p className="font-mono text-xs text-inkmuted">{currentStudent?.usn ?? currentStudent?.email}</p>
                         </div>
-                        <button onClick={() => endDesignation(current)} className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger">End</button>
+                        <button onClick={() => endDesignation(current)} className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-danger hover:border-danger">End</button>
                       </div>
                     ) : (
                       <p className="mt-2 text-xs text-inkmuted">Not assigned</p>
@@ -124,7 +137,7 @@ export function TeacherCrPage() {
                       <select
                         value={draftStudent[designation]}
                         onChange={(e) => setDraftStudent((d) => ({ ...d, [designation]: e.target.value }))}
-                        className="flex-1 rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink"
+                        className="flex-1 rounded-xl border border-line bg-field px-2.5 py-2 text-xs text-ink focus:border-copper focus:outline-none"
                       >
                         <option value="">{current ? "Replace with…" : "Assign…"}</option>
                         {roster.map((s) => <option key={s.id} value={s.id}>{s.full_name || s.email}</option>)}
@@ -132,7 +145,7 @@ export function TeacherCrPage() {
                       <button
                         onClick={() => assign(designation)}
                         disabled={!draftStudent[designation] || saving === designation}
-                        className="rounded-md bg-copper px-2.5 py-1.5 text-xs font-medium text-oncopper disabled:opacity-50"
+                        className="rounded-xl bg-copper px-3 py-2 text-xs font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-50"
                       >
                         {saving === designation ? "Saving…" : "Save"}
                       </button>

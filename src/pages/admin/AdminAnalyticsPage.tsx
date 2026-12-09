@@ -11,7 +11,7 @@ import {
 } from "../../lib/analytics";
 import { EVENT_TYPE_META, type PlannerEventType } from "../../lib/planner";
 
-const selectCls = "rounded-md border border-line bg-panel px-2.5 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
+const selectCls = "rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
 const PAIR_ROW_LIMIT = 100;
 
 const typeLabel = (t: string) => EVENT_TYPE_META[t as PlannerEventType]?.label ?? t;
@@ -97,10 +97,20 @@ export function AdminAnalyticsPage() {
 
   const o = overview;
   return (
-    <div>
-      <PageHeader title="Academic Command Center" subtitle="Aggregates across the whole ECE academic dataset. Filters only narrow the view." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Academic Command Center"
+          subtitle="Aggregates across the whole ECE academic dataset. Filters only narrow the view."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Command Center
+            </span>
+          }
+        />
 
-      <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <select aria-label="Academic year" className={selectCls} value={filters.year ?? ""} onChange={(e) => set({ year: e.target.value || null, regulation: null, program: null, semester: null, section: null, subject: null })}>
           <option value="">All years</option>{h?.years.map((y) => <option key={y.id} value={y.id}>{y.name}</option>)}
         </select>
@@ -122,6 +132,7 @@ export function AdminAnalyticsPage() {
         {Object.values(filters).some(Boolean) && (
           <button onClick={() => setFilters(NO_FILTERS)} className="text-sm font-medium text-copper-dark underline-offset-2 hover:underline">Clear filters</button>
         )}
+      </div>
       </div>
 
       {loading && !o && <LoadingState label="Loading analytics…" />}

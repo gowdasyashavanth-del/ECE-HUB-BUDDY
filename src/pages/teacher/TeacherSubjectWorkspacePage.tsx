@@ -104,19 +104,27 @@ export function TeacherSubjectWorkspacePage() {
   const subjectQuery = subject ? `?subjectId=${encodeURIComponent(subject.id)}` : "";
 
   return (
-    <div>
-      <div className="mb-5">
-        <Link to="/teacher" className="text-sm font-medium text-accent hover:underline">
-          ← Back to Teacher Dashboard
-        </Link>
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <div className="mb-3">
+          <Link to="/teacher" className="inline-flex items-center gap-1.5 text-xs font-medium text-copper-dark hover:underline">
+            ← Back to Teacher Dashboard
+          </Link>
+        </div>
+
+        <PageHeader
+          title={subject?.name ?? "Assigned Subject"}
+          subtitle={`${subject?.code ?? "No subject code"} · Your exact teacher assignment`}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Subject Workspace
+            </span>
+          }
+        />
       </div>
 
-      <PageHeader
-        title={subject?.name ?? "Assigned Subject"}
-        subtitle={`${subject?.code ?? "No subject code"} · Your exact teacher assignment`}
-      />
-
-      <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+      <div className="glass-surface rounded-2xl p-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Info label="Academic Year" value={year?.name ?? "—"} />
           <Info label="Regulation" value={regulation?.name ?? "—"} />
@@ -127,22 +135,24 @@ export function TeacherSubjectWorkspacePage() {
         </div>
       </div>
 
-      <div className="mb-3">
-        <h2 className="font-body text-lg font-semibold text-ink">Manage this assignment</h2>
-        <p className="mt-1 text-sm text-inkmuted">Choose what you want to manage for this assigned subject.</p>
-      </div>
+      <section className="glass-surface rounded-2xl p-4 sm:p-5">
+        <div className="mb-4">
+          <h2 className="font-display text-base font-semibold text-ink">Manage this assignment</h2>
+          <p className="mt-1 text-sm text-inkmuted">Choose what you want to manage for this assigned subject.</p>
+        </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <WorkspaceLink to={`/teacher/content${subjectQuery}`} title="Content" description="Units, topics, notes, videos, documents and links." />
-        <WorkspaceLink to={`/teacher/formulas${subjectQuery}`} title="Formulas" description="Manage formulas and formula-hub material." />
-        <WorkspaceLink to={`/teacher/questions${subjectQuery}`} title="Questions" description="Create and manage subject questions." />
-        <WorkspaceLink to={`/teacher/tests${subjectQuery}`} title="Tests" description="Build tests and assessments for this subject." />
-        <WorkspaceLink to={`/teacher/results${subjectQuery}`} title="Results" description="Review assessment results available to you." />
-        <WorkspaceLink to={`/teacher/students${subjectQuery}`} title="Students" description="View students in your assigned section." />
-        <WorkspaceLink to={`/teacher/announcements${subjectQuery}`} title="Announcements" description="Manage announcements for your teaching area." />
-      </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <WorkspaceLink to={`/teacher/content${subjectQuery}`} title="Content" description="Units, topics, notes, videos, documents and links." />
+          <WorkspaceLink to={`/teacher/formulas${subjectQuery}`} title="Formulas" description="Manage formulas and formula-hub material." />
+          <WorkspaceLink to={`/teacher/questions${subjectQuery}`} title="Questions" description="Create and manage subject questions." />
+          <WorkspaceLink to={`/teacher/tests${subjectQuery}`} title="Tests" description="Build tests and assessments for this subject." />
+          <WorkspaceLink to={`/teacher/results${subjectQuery}`} title="Results" description="Review assessment results available to you." />
+          <WorkspaceLink to={`/teacher/students${subjectQuery}`} title="Students" description="View students in your assigned section." />
+          <WorkspaceLink to={`/teacher/announcements${subjectQuery}`} title="Announcements" description="Manage announcements for your teaching area." />
+        </div>
+      </section>
 
-      <div className="mt-6 rounded-lg border border-line bg-panel px-4 py-3 text-xs text-inkmuted">
+      <div className="glass-card rounded-2xl px-4 py-3 text-xs text-inkmuted">
         Access is verified against this teacher assignment. Opening a different assignment ID will be denied unless that assignment belongs to your teacher account.
       </div>
     </div>
@@ -152,7 +162,7 @@ export function TeacherSubjectWorkspacePage() {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-inkmuted">{label}</p>
+      <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-inkmuted">{label}</p>
       <p className="mt-1 text-sm font-medium text-ink">{value}</p>
     </div>
   );
@@ -162,14 +172,14 @@ function WorkspaceLink({ to, title, description }: { to: string; title: string; 
   return (
     <Link
       to={to}
-      className="group rounded-lg border border-line bg-panel p-4 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
+      className="glass-card group rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-copper/50"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-body font-semibold text-ink">{title}</h3>
+          <h3 className="font-display font-semibold text-ink">{title}</h3>
           <p className="mt-1 text-sm leading-5 text-inkmuted">{description}</p>
         </div>
-        <span className="text-lg text-inkmuted transition group-hover:translate-x-0.5 group-hover:text-accent">→</span>
+        <span className="text-lg text-inkmuted transition group-hover:translate-x-0.5 group-hover:text-copper-dark">→</span>
       </div>
     </Link>
   );

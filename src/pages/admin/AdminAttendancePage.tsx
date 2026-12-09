@@ -205,15 +205,25 @@ export function AdminAttendancePage() {
   if (loading) return <LoadingState label="Loading attendance…" />;
 
   return (
-    <div>
-      <PageHeader title="Attendance" subtitle="All attendance across the institution." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Attendance"
+          subtitle="All attendance across the institution."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Attendance Ops
+            </span>
+          }
+        />
 
-      <div className="mb-4 flex gap-2">
-        <button onClick={() => setTab("records")} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === "records" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>Records</button>
-        <button onClick={() => setTab("audit")} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === "audit" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>Correction Audit</button>
-      </div>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <button onClick={() => setTab("records")} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${tab === "records" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>Records</button>
+          <button onClick={() => setTab("audit")} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${tab === "audit" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>Correction Audit</button>
+        </div>
 
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
         <select value={yearId} onChange={(e) => { setYearId(e.target.value); setSemId(""); setSectionId(""); }} className={selectCls}>
           <option value="">Year</option>
           {years.map((y) => <option key={y.id} value={y.id}>{y.name}</option>)}
@@ -245,8 +255,9 @@ export function AdminAttendancePage() {
           {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
+      </div>
 
-      <div className="mb-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         <Stat label="Total" value={summary.total} />
         <Stat label="Present" value={summary.present} />
         <Stat label="Absent" value={summary.absent} />
@@ -330,13 +341,13 @@ export function AdminAttendancePage() {
   );
 }
 
-const selectCls = "rounded-md border border-line bg-paper px-2 py-1.5 text-xs text-ink";
+const selectCls = "rounded-xl border border-line bg-field px-2.5 py-2 text-xs text-ink focus:border-copper focus:outline-none";
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border border-line bg-panel p-2.5 text-center">
+    <div className="glass-card rounded-2xl p-3 text-center">
       <p className="font-display text-lg font-semibold text-ink">{value}</p>
-      <p className="text-[10px] uppercase tracking-wide text-inkmuted">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-wide text-inkmuted">{label}</p>
     </div>
   );
 }

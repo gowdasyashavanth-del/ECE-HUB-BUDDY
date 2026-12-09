@@ -69,61 +69,163 @@ export function StudentAttendancePage() {
   }
 
   const overallPct = pct(records);
+  const totalPresent = records.filter((r) => r.status === "present").length;
+  const totalAbsent = records.filter((r) => r.status === "absent").length;
+  const totalLate = records.filter((r) => r.status === "late").length;
+  const totalExcused = records.filter((r) => r.status === "excused").length;
+
+  const statusBadgeClass: Record<Rec["status"], string> = {
+    present: "border-trace/30 bg-trace-light/70 text-trace-dark",
+    absent: "border-danger/30 bg-danger/10 text-danger",
+    late: "border-copper/30 bg-copper-light/70 text-copper-dark",
+    excused: "border-line bg-paper/80 text-inkmuted",
+  };
 
   if (error) return <ErrorState message={error} />;
   if (loading) return <LoadingState label="Loading your attendance…" />;
 
   return (
-    <div>
-      <PageHeader title="My Attendance" subtitle="Based on attendance sessions recorded by your teachers so far." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="My Attendance"
+          subtitle="Based on attendance sessions recorded by your teachers so far."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Attendance Log
+            </span>
+          }
+        />
+      </div>
 
       {records.length === 0 ? (
         <EmptyState title="No attendance records found." message="Once your teachers start recording attendance, it will appear here." />
       ) : (
         <>
-          <div className="mb-5 rounded-lg border border-line bg-panel p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-inkmuted">Overall Attendance</p>
-            <p className="font-display text-3xl font-semibold text-ink">{overallPct}%</p>
-            <p className="text-xs text-inkmuted">{records.length} recorded session{records.length === 1 ? "" : "s"}</p>
-          </div>
+          <section className="glass-surface rounded-2xl p-4 sm:p-5" aria-label="Overall attendance">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+                  Overall Attendance
+                </p>
+                <div className="mt-1 flex items-baseline gap-3">
+                  <p className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                    {overallPct}%
+                  </p>
+                  <p className="font-mono text-xs text-inkmuted">
+                    {records.length} recorded session{records.length === 1 ? "" : "s"}
+                  </p>
+                </div>
+              </div>
 
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-inkmuted">Subject-wise</p>
-          <div className="mb-6 grid gap-3 sm:grid-cols-2">
-            {Array.from(bySubject.entries()).map(([subjectId, recs]) => {
-              const subject = subjects.find((s) => s.id === subjectId);
-              const present = recs.filter((r) => r.status === "present").length;
-              const absent = recs.filter((r) => r.status === "absent").length;
-              const late = recs.filter((r) => r.status === "late").length;
-              const excused = recs.filter((r) => r.status === "excused").length;
-              return (
-                <div key={subjectId} className="rounded-lg border border-line bg-panel p-4">
-                  <p className="text-sm font-semibold text-ink">{subject?.name ?? "—"}</p>
-                  {subject?.code && <p className="font-mono text-xs text-inkmuted">{subject.code}</p>}
-                  <div className="mt-2 grid grid-cols-4 gap-1 text-center text-xs">
-                    <div><p className="text-ink">{present}</p><p className="text-inkmuted">Present</p></div>
-                    <div><p className="text-ink">{absent}</p><p className="text-inkmuted">Absent</p></div>
-                    <div><p className="text-ink">{late}</p><p className="text-inkmuted">Late</p></div>
-                    <div><p className="text-ink">{excused}</p><p className="text-inkmuted">Excused</p></div>
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                <div className="rounded-xl border border-line/80 bg-paper/65 px-2.5 py-2 text-center">
+                  <p className="font-mono text-sm font-semibold text-trace-dark">{totalPresent}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-inkmuted">Present</p>
+                </div>
+                <div className="rounded-xl border border-line/80 bg-paper/65 px-2.5 py-2 text-center">
+                  <p className="font-mono text-sm font-semibold text-danger">{totalAbsent}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-inkmuted">Absent</p>
+                </div>
+                <div className="rounded-xl border border-line/80 bg-paper/65 px-2.5 py-2 text-center">
+                  <p className="font-mono text-sm font-semibold text-copper-dark">{totalLate}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-inkmuted">Late</p>
+                </div>
+                <div className="rounded-xl border border-line/80 bg-paper/65 px-2.5 py-2 text-center">
+                  <p className="font-mono text-sm font-semibold text-ink">{totalExcused}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-inkmuted">Excused</p>
+                </div>
+              </div>
+            </div>
+
+            {overallPct !== null && (
+              <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-paper">
+                <div className="h-full rounded-full bg-trace" style={{ width: `${overallPct}%` }} />
+              </div>
+            )}
+          </section>
+
+          <section className="glass-surface rounded-2xl p-4" aria-label="Subject-wise attendance">
+            <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+              Subject-wise Breakdown
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {Array.from(bySubject.entries()).map(([subjectId, recs]) => {
+                const subject = subjects.find((s) => s.id === subjectId);
+                const present = recs.filter((r) => r.status === "present").length;
+                const absent = recs.filter((r) => r.status === "absent").length;
+                const late = recs.filter((r) => r.status === "late").length;
+                const excused = recs.filter((r) => r.status === "excused").length;
+                const subjectPct = pct(recs);
+                return (
+                  <div key={subjectId} className="rounded-xl border border-line/85 bg-paper/60 p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-ink">{subject?.name ?? "—"}</p>
+                        {subject?.code && <p className="font-mono text-[11px] text-inkmuted">{subject.code}</p>}
+                      </div>
+                      <span className="shrink-0 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-xs font-semibold text-copper-dark">
+                        {subjectPct}%
+                      </span>
+                    </div>
+                    {subjectPct !== null && (
+                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-panel">
+                        <div className="h-full rounded-full bg-trace" style={{ width: `${subjectPct}%` }} />
+                      </div>
+                    )}
+                    <div className="mt-3 grid grid-cols-4 gap-1.5 text-center text-xs">
+                      <div className="rounded-lg border border-line/70 bg-panel/70 py-1.5">
+                        <p className="font-mono font-semibold text-ink">{present}</p>
+                        <p className="text-[10px] text-inkmuted">Present</p>
+                      </div>
+                      <div className="rounded-lg border border-line/70 bg-panel/70 py-1.5">
+                        <p className="font-mono font-semibold text-ink">{absent}</p>
+                        <p className="text-[10px] text-inkmuted">Absent</p>
+                      </div>
+                      <div className="rounded-lg border border-line/70 bg-panel/70 py-1.5">
+                        <p className="font-mono font-semibold text-ink">{late}</p>
+                        <p className="text-[10px] text-inkmuted">Late</p>
+                      </div>
+                      <div className="rounded-lg border border-line/70 bg-panel/70 py-1.5">
+                        <p className="font-mono font-semibold text-ink">{excused}</p>
+                        <p className="text-[10px] text-inkmuted">Excused</p>
+                      </div>
+                    </div>
                   </div>
-                  <p className="mt-2 text-sm font-medium text-copper-dark">Attendance: {pct(recs)}%</p>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </section>
 
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-inkmuted">History</p>
-          <div className="space-y-1.5">
-            {records.map((r) => {
-              const subject = subjects.find((s) => s.id === r.subject_id);
-              return (
-                <div key={r.id} className="flex items-center justify-between rounded-md bg-paper px-3 py-2 text-sm">
-                  <span className="text-inkmuted">{new Date(r.attendance_date).toLocaleDateString()}</span>
-                  <span className="text-ink">{subject?.name ?? "—"}</span>
-                  <span className="capitalize text-ink">{r.status}</span>
-                </div>
-              );
-            })}
-          </div>
+          <section className="glass-card rounded-2xl p-4" aria-label="Attendance history">
+            <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">
+              Session History
+            </p>
+            <div className="space-y-1.5">
+              {records.map((r) => {
+                const subject = subjects.find((s) => s.id === r.subject_id);
+                return (
+                  <div
+                    key={r.id}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-line/80 bg-paper/60 px-3 py-2 text-sm"
+                  >
+                    <span className="shrink-0 font-mono text-xs text-inkmuted">
+                      {new Date(r.attendance_date).toLocaleDateString()}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-medium text-ink">
+                      {subject?.name ?? "—"}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[11px] capitalize ${statusBadgeClass[r.status]}`}
+                    >
+                      {r.status}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </>
       )}
     </div>

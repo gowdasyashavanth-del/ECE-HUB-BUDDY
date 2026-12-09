@@ -143,22 +143,33 @@ export function ProfilePage() {
   }
 
   return (
-    <div>
-      <PageHeader title="Profile" subtitle="Your account details." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Profile"
+          subtitle="Your account details."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Account Settings
+            </span>
+          }
+        />
+      </div>
 
-      <div className="max-w-md space-y-6">
-        <div className="rounded-lg border border-line bg-panel p-5">
+      <div className="max-w-lg space-y-4">
+        <div className="glass-surface rounded-2xl p-5">
           <p className="mb-3 font-body text-sm font-medium text-ink">Profile photo</p>
           <div className="flex items-center gap-4">
             {avatarUrl ? (
-              <img src={avatarUrl} alt="" className="h-16 w-16 rounded-full object-cover" />
+              <img src={avatarUrl} alt="" className="h-16 w-16 rounded-full border border-line object-cover" />
             ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-paper font-display text-xl font-semibold text-inkmuted">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-copper/30 bg-copper-light/70 font-display text-xl font-semibold text-copper-dark">
                 {(profile.full_name || profile.email).charAt(0).toUpperCase()}
               </div>
             )}
             <div>
-              <label className="inline-block cursor-pointer rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper hover:text-copper-dark">
+              <label className="inline-block cursor-pointer rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">
                 {avatarUploading ? "Uploading…" : "Change photo"}
                 <input
                   type="file"
@@ -172,13 +183,13 @@ export function ProfilePage() {
             </div>
           </div>
           {avatarError && (
-            <p className="mt-3 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">
+            <p className="mt-3 rounded-xl border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">
               {avatarError}
             </p>
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-line bg-panel p-5">
+        <form onSubmit={handleSubmit} className="glass-surface space-y-4 rounded-2xl p-5">
         <div>
           <label className="block font-body text-sm font-medium text-ink">Email</label>
           <p className="mt-1 font-mono text-sm text-inkmuted">{profile.email}</p>
@@ -192,7 +203,7 @@ export function ProfilePage() {
             id="full_name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1 w-full rounded-md border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
           />
         </div>
 
@@ -204,7 +215,7 @@ export function ProfilePage() {
             id="phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1 w-full rounded-md border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
           />
         </div>
 
@@ -218,20 +229,20 @@ export function ProfilePage() {
               value={usn}
               onChange={(e) => setUsn(e.target.value)}
               placeholder="e.g. 1BG23EC001"
-              className="mt-1 w-full rounded-md border border-line bg-field px-3 py-2 text-sm uppercase text-ink focus:border-copper focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm uppercase text-ink focus:border-copper focus:outline-none"
             />
             <p className="mt-1 text-xs text-inkmuted">Only you can set your own USN. It's visible to your Super Admin and your assigned teachers.</p>
           </div>
         )}
 
-        <div className="flex items-center gap-4 border-t border-line pt-4 font-mono text-xs text-inkmuted">
+        <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4 font-mono text-xs text-inkmuted">
           <span>XP: {profile.xp}</span>
-          <span>Streak: {profile.streak} days</span>
+          <span>Streak: {profile.streak} {profile.streak === 1 ? "day" : "days"}</span>
           <span className="capitalize">Role: {profile.role}</span>
         </div>
 
         {profile.role === "teacher" && teachingCounts && (
-          <div className="flex items-center gap-4 border-t border-line pt-4 font-mono text-xs text-inkmuted">
+          <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4 font-mono text-xs text-inkmuted">
             <span>Subject Assignments: {teachingCounts.subjects}</span>
             <span>Class Teacher Sections: {teachingCounts.classTeacherSections}</span>
           </div>
@@ -249,7 +260,7 @@ export function ProfilePage() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-60"
+          className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-60"
         >
           {saving ? "Saving…" : "Save changes"}
         </button>

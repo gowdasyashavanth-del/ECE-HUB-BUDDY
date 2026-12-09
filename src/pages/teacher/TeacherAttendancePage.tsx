@@ -233,25 +233,37 @@ export function TeacherAttendancePage() {
   const noScopeAtAll = mySections.length === 0 && classSections.length === 0;
 
   return (
-    <div>
-      <PageHeader title="Attendance" subtitle="Only sections and subjects you're assigned to." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Attendance"
+          subtitle="Only sections and subjects you're assigned to."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Attendance Ops
+            </span>
+          }
+        />
+      </div>
 
       {noScopeAtAll ? (
         <EmptyState title="No sections assigned yet" message="Your Super Admin hasn't assigned you to teach any subject or class yet." />
       ) : (
         <>
-          {classSections.length > 0 && (
-            <div className="mb-4 flex gap-2">
-              <button onClick={() => { setMode("subject"); setSectionId(""); setSubjectId(""); }} className={`rounded-full px-3 py-1.5 text-sm font-medium ${mode === "subject" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>
-                My Subject Attendance
-              </button>
-              <button onClick={() => { setMode("class"); setSectionId(""); setSubjectId(""); }} className={`rounded-full px-3 py-1.5 text-sm font-medium ${mode === "class" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}>
-                My Class (as Class Teacher)
-              </button>
-            </div>
-          )}
+          <div className="glass-surface space-y-3 rounded-2xl p-4">
+            {classSections.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => { setMode("subject"); setSectionId(""); setSubjectId(""); }} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${mode === "subject" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>
+                  My Subject Attendance
+                </button>
+                <button onClick={() => { setMode("class"); setSectionId(""); setSubjectId(""); }} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${mode === "class" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}>
+                  My Class (as Class Teacher)
+                </button>
+              </div>
+            )}
 
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <select
               value={sectionId}
               onChange={(e) => { setSectionId(e.target.value); setSubjectId(""); }}
@@ -269,6 +281,7 @@ export function TeacherAttendancePage() {
               </select>
             )}
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={selectCls} />
+          </div>
           </div>
 
           {!sectionId || (mode === "subject" && !subjectId) ? (
@@ -295,7 +308,7 @@ export function TeacherAttendancePage() {
   );
 }
 
-const selectCls = "rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink";
+const selectCls = "rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none";
 
 const STATUS_STYLES: Record<Status, string> = {
   present: "bg-trace text-white",
@@ -333,17 +346,17 @@ function SubjectRoster({
 
       <div className="space-y-2">
         {students.map((s) => (
-          <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-panel p-3">
+          <div key={s.id} className="glass-card flex flex-wrap items-center justify-between gap-2 rounded-2xl p-3.5">
             <div>
               <p className="text-sm font-medium text-ink">{s.full_name || s.email}</p>
-              <p className="text-xs text-inkmuted">{s.email}</p>
+              <p className="font-mono text-xs text-inkmuted">{s.email}</p>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {STATUSES.map((st) => (
                 <button
                   key={st}
                   onClick={() => setStatus(s.id, st)}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium capitalize ${draft[s.id] === st ? STATUS_STYLES[st] : "border border-line text-inkmuted"}`}
+                  className={`rounded-xl px-2.5 py-1.5 text-xs font-medium capitalize transition-colors ${draft[s.id] === st ? STATUS_STYLES[st] : "border border-line bg-paper/70 text-inkmuted hover:border-copper"}`}
                 >
                   {st}
                 </button>

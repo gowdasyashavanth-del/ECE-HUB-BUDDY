@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getStudentSummary, fmtPct, type StudentSummary } from "../../lib/analytics";
-import { StatCard } from "../analytics/analyticsUi";
+import { StatCard } from "../ui/StatCard";
 
 // A small, real-data-only summary at the top of Smart Study, giving the
 // student context for WHY recommendations exist. This calls the EXISTING
@@ -28,13 +28,14 @@ export function AcademicSnapshot() {
   if (!loaded || !summary || summary.subjects_count === 0) return null;
 
   return (
-    <section aria-label="Academic snapshot" className="mb-6">
-      <p className="mb-2 font-mono text-[11px] uppercase tracking-wide text-inkmuted">Academic snapshot</p>
+    <section aria-label="Academic snapshot">
+      <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">Academic snapshot</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatCard label="Content progress" value={fmtPct(summary.overall_progress_pct)} />
+        <StatCard label="Content progress" value={fmtPct(summary.overall_progress_pct)} accent="trace" />
         <StatCard
           label="Recent test average"
           value={summary.avg_latest_pct === null ? "No attempts yet" : fmtPct(summary.avg_latest_pct, 1)}
+          accent="copper"
         />
         <StatCard label="Active subjects" value={summary.subjects_count} />
       </div>

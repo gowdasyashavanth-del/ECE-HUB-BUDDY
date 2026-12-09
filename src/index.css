@@ -37,6 +37,16 @@
   --color-field-border: 127 140 160; /* #7F8CA0 — 3.4:1 on white (WCAG 1.4.11) */
   --color-field-placeholder: 97 112 134; /* #617086 — 5.0:1 on white */
   --color-on-copper: 255 255 255; /* text on bg-copper; unchanged in Light (see note in index.css) */
+  /* Liquid Glass & ambient backdrop tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg-fallback: rgb(255, 255, 255);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(216, 223, 218, 0.9);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 24px -8px rgba(22, 35, 58, 0.08), 0 1px 2px rgba(22, 35, 58, 0.04);
+  --ambient-copper: rgba(199, 116, 42, 0.11);
+  --ambient-trace: rgba(14, 136, 120, 0.09);
+  --grid-line: rgba(22, 35, 58, 0.045);
 }
 
 /* DARK — deep charcoal/navy, restrained cool accents. Intentionally
@@ -60,6 +70,16 @@
   --color-field-border: 91 104 125; /* #5B687D — 3.1:1 on panel, 3.4:1 on field */
   --color-field-placeholder: 124 136 155; /* #7C889B — 4.8:1 on panel, 5.3:1 on field */
   --color-on-copper: 13 17 23; /* #0D1117 on #E08D4A = 7.3:1 (white was 2.6:1) */
+  /* Liquid Glass & ambient backdrop tokens (Dark) */
+  --glass-bg: rgba(22, 27, 36, 0.82);
+  --glass-bg-fallback: rgb(22, 27, 36);
+  --glass-bg-elevated: rgba(22, 27, 36, 0.74);
+  --glass-border: rgba(54, 65, 84, 0.72);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ambient-copper: rgba(224, 141, 74, 0.12);
+  --ambient-trace: rgba(56, 176, 150, 0.10);
+  --grid-line: rgba(226, 231, 238, 0.04);
 }
 
 /* EYE CARE — warm charcoal/brown-gray/cream, low blue content, for
@@ -84,6 +104,16 @@
   --color-field-border: 122 108 87; /* #7A6C57 — 3.0:1 on panel, 3.4:1 on field */
   --color-field-placeholder: 154 139 115; /* #9A8B73 — 4.6:1 on panel, 5.2:1 on field */
   --color-on-copper: 30 26 20; /* #1E1A14 on #D69452 = 6.8:1 (white was 2.6:1) */
+  /* Liquid Glass & ambient backdrop tokens (Eye Care — warm, low-blue) */
+  --glass-bg: rgba(42, 36, 28, 0.88);
+  --glass-bg-fallback: rgb(42, 36, 28);
+  --glass-bg-elevated: rgba(42, 36, 28, 0.82);
+  --glass-border: rgba(82, 71, 56, 0.75);
+  --glass-highlight: rgba(232, 220, 200, 0.06);
+  --glass-shadow: 0 10px 28px -10px rgba(10, 8, 5, 0.5), 0 1px 2px rgba(10, 8, 5, 0.25);
+  --ambient-copper: rgba(214, 148, 82, 0.10);
+  --ambient-trace: rgba(150, 168, 110, 0.08);
+  --grid-line: rgba(232, 220, 200, 0.035);
 }
 
 body {
@@ -220,5 +250,59 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   iOS 26-inspired Liquid Glass & Engineering Surface Utilities
+   ─────────────────────────────────────────────────────────────────
+   Selective translucency with opaque fallbacks for browsers without
+   backdrop-filter support, plus lightweight CSS-only engineering grid. */
+@layer components {
+  .glass-surface {
+    background-color: var(--glass-bg-fallback);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .glass-surface-elevated {
+    background-color: var(--glass-bg-fallback);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .glass-card {
+    background-color: var(--glass-bg-fallback);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-surface {
+      background-color: var(--glass-bg);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+    }
+
+    .glass-surface-elevated {
+      background-color: var(--glass-bg-elevated);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+      backdrop-filter: blur(16px) saturate(155%);
+    }
+
+    .glass-card {
+      background-color: var(--glass-bg);
+      -webkit-backdrop-filter: blur(10px) saturate(135%);
+      backdrop-filter: blur(10px) saturate(135%);
+    }
+  }
+
+  .tech-grid-bg {
+    background-image:
+      radial-gradient(circle at 12% 10%, var(--ambient-copper), transparent 42%),
+      radial-gradient(circle at 88% 18%, var(--ambient-trace), transparent 38%),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
   }
 }

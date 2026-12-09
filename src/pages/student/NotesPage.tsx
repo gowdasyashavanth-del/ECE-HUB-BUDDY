@@ -223,25 +223,36 @@ export function NotesPage() {
   }
 
   const hasAnyNotes = useMemo(() => notes.length > 0, [notes]);
-  const selectClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
-  const ghostBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper hover:text-copper-dark";
-  const dangerBtn = "rounded-md border border-line px-2.5 py-1 text-xs font-medium text-danger hover:border-danger";
+  const selectClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const ghostBtn = "rounded-xl border border-line bg-panel px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark";
+  const dangerBtn = "rounded-xl border border-line bg-panel px-2.5 py-1 text-xs font-medium text-danger transition-colors hover:border-danger";
 
   if (!profile) return null;
 
   return (
-    <div>
-      <PageHeader
-        title="Notes"
-        subtitle={isCr ? "PDF notes for your section — you can upload, replace and delete as CR." : "PDF notes shared for your subjects."}
-        action={
-          isCr && subjects.length > 0 ? (
-            <button onClick={openCreate} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark">
-              + Add Note
-            </button>
-          ) : undefined
-        }
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Notes"
+          subtitle={isCr ? "PDF notes for your section — you can upload, replace and delete as CR." : "PDF notes shared for your subjects."}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Study Materials
+            </span>
+          }
+          action={
+            isCr && subjects.length > 0 ? (
+              <button
+                onClick={openCreate}
+                className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+              >
+                + Add Note
+              </button>
+            ) : undefined
+          }
+        />
+      </div>
 
       {error && <ErrorState message={error} onRetry={load} />}
       {loading && !error && <LoadingState label="Loading notes…" />}
@@ -253,12 +264,13 @@ export function NotesPage() {
       {!loading && !error && sectionId && (
         <>
           {isCr && formOpen && (
-            <div className="mb-6 rounded-lg border border-line bg-panel p-5">
+            <div className="glass-surface rounded-2xl p-5">
               <p className="mb-3 font-display text-sm font-semibold text-ink">{editingId ? "Replace / Edit Note" : "New Note"}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-inkmuted">Subject</label>
+                  <label htmlFor="note-subject" className="block text-xs font-medium text-inkmuted">Subject</label>
                   <select
+                    id="note-subject"
                     value={fSubjectId}
                     disabled={!!editingId}
                     onChange={(e) => { setFSubjectId(e.target.value); setFUnitId(""); setFNoteChapterId(""); }}
@@ -269,8 +281,9 @@ export function NotesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-inkmuted">Unit</label>
+                  <label htmlFor="note-unit" className="block text-xs font-medium text-inkmuted">Unit</label>
                   <select
+                    id="note-unit"
                     value={fUnitId}
                     disabled={!!editingId || !fSubjectId}
                     onChange={(e) => { setFUnitId(e.target.value); setFNoteChapterId(""); }}
@@ -281,8 +294,9 @@ export function NotesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-inkmuted">Chapter</label>
+                  <label htmlFor="note-chapter" className="block text-xs font-medium text-inkmuted">Chapter</label>
                   <select
+                    id="note-chapter"
                     value={fNoteChapterId}
                     disabled={!!editingId || !fUnitId}
                     onChange={(e) => setFNoteChapterId(e.target.value)}
@@ -298,31 +312,31 @@ export function NotesPage() {
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-inkmuted">Title</label>
-                  <input value={fTitle} onChange={(e) => setFTitle(e.target.value)} placeholder="e.g. Unit 1 Notes" className={selectClass} />
+                  <label htmlFor="note-title" className="block text-xs font-medium text-inkmuted">Title</label>
+                  <input id="note-title" value={fTitle} onChange={(e) => setFTitle(e.target.value)} placeholder="e.g. Unit 1 Notes" className={selectClass} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-inkmuted">PDF file{editingId ? " (leave blank to keep the current file)" : ""}</label>
-                  <input type="file" accept="application/pdf" onChange={(e) => setFFile(e.target.files?.[0] ?? null)} className="mt-1 w-full text-sm text-ink" />
+                  <label htmlFor="note-file" className="block text-xs font-medium text-inkmuted">PDF file{editingId ? " (leave blank to keep the current file)" : ""}</label>
+                  <input id="note-file" type="file" accept="application/pdf" onChange={(e) => setFFile(e.target.files?.[0] ?? null)} className="mt-1 w-full text-sm text-ink" />
                   {fFile && <p className="mt-1 text-xs text-inkmuted">{fFile.name} · {(fFile.size / 1024 / 1024).toFixed(1)}MB</p>}
                 </div>
               </div>
 
               {uploadLabel && <p className="mt-3 text-sm text-inkmuted">{uploadLabel}</p>}
-              {formError && <p className="mt-3 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{formError}</p>}
+              {formError && <p className="mt-3 rounded-xl border border-danger/35 bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{formError}</p>}
 
               <div className="mt-4 flex gap-2">
-                <button onClick={handleSubmit} disabled={saving} className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-60">
+                <button onClick={handleSubmit} disabled={saving} className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-60">
                   {saving ? "Saving…" : editingId ? "Save changes" : "Upload"}
                 </button>
-                <button onClick={() => setFormOpen(false)} className="rounded-md border border-line px-4 py-2 text-sm text-ink hover:border-copper hover:text-copper-dark">
+                <button onClick={() => setFormOpen(false)} className="rounded-xl border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-copper hover:text-copper-dark">
                   Cancel
                 </button>
               </div>
             </div>
           )}
 
-          {rowActionError && <div className="mb-4"><ErrorState message={rowActionError} onRetry={() => setRowActionError(null)} /></div>}
+          {rowActionError && <ErrorState message={rowActionError} onRetry={() => setRowActionError(null)} />}
 
           {!hasAnyNotes && (
             <EmptyState title="No notes yet" message="Your teachers or class CR haven't uploaded any notes yet." />
@@ -339,30 +353,35 @@ export function NotesPage() {
                 const subjectNoteCount = notes.filter((n) => subjectChapterIds.has(n.note_chapter_id)).length;
                 if (subjectNoteCount === 0) return null;
                 return (
-                  <div key={subject.id} className="rounded-lg border border-line bg-panel p-4">
-                    <p className="font-display text-sm font-semibold text-ink">{subjectName(subject.id)}</p>
-                    <div className="mt-2 space-y-3">
+                  <section key={subject.id} className="glass-surface rounded-2xl p-4 sm:p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-display text-base font-semibold text-ink">{subjectName(subject.id)}</p>
+                      <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5 font-mono text-[10px] text-inkmuted">
+                        {subjectNoteCount} PDF{subjectNoteCount === 1 ? "" : "s"}
+                      </span>
+                    </div>
+                    <div className="mt-3 space-y-3">
                       {subjectUnits.map((unit) => {
                         const unitChapters = chaptersForUnit(unit.id).filter((c) => notesForChapter(c.id).length > 0);
                         if (unitChapters.length === 0) return null;
                         return (
-                          <div key={unit.id} className="ml-3 border-l border-line pl-3">
-                            <p className="text-xs font-medium uppercase tracking-wide text-inkmuted">{unit.name}</p>
+                          <div key={unit.id} className="rounded-xl border border-line/80 bg-paper/55 p-3.5">
+                            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-inkmuted">{unit.name}</p>
                             {unitChapters.map((chapter) => (
-                              <div key={chapter.id} className="mt-1.5">
+                              <div key={chapter.id} className="mt-2.5">
                                 {/* "Chapter" label is specific to Notes — does not represent an academic syllabus Topic */}
-                                <p className="text-sm font-medium text-ink">{chapter.name}</p>
-                                <ul className="mt-1 space-y-1.5">
+                                <p className="text-sm font-semibold text-ink">{chapter.name}</p>
+                                <ul className="mt-1.5 space-y-1.5">
                                   {notesForChapter(chapter.id).map((note) => (
-                                    <li key={note.id} className="flex flex-wrap items-center justify-between gap-2">
+                                    <li key={note.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/70 bg-panel/70 px-3 py-2">
                                       <button
                                         onClick={() => handleView(note)}
                                         disabled={viewingId === note.id}
-                                        className="inline-flex items-center gap-1.5 text-sm text-copper-dark hover:underline disabled:opacity-60"
+                                        className="inline-flex min-w-0 items-center gap-2 text-left text-sm text-copper-dark hover:underline disabled:opacity-60"
                                       >
-                                        <span className="font-mono text-[10px] uppercase text-inkmuted">PDF</span>
-                                        {viewingId === note.id ? "Opening…" : note.title}
-                                        <span className="font-mono text-[10px] text-inkmuted">· {formatBytes(note.file_size_bytes)}</span>
+                                        <span className="shrink-0 rounded border border-line bg-paper px-1.5 py-0.5 font-mono text-[10px] uppercase text-inkmuted">PDF</span>
+                                        <span className="truncate">{viewingId === note.id ? "Opening…" : note.title}</span>
+                                        <span className="shrink-0 font-mono text-[10px] text-inkmuted">· {formatBytes(note.file_size_bytes)}</span>
                                       </button>
                                       {isCr ? (
                                         <div className="flex gap-1.5">
@@ -370,7 +389,7 @@ export function NotesPage() {
                                           <button onClick={() => handleDelete(note)} className={dangerBtn}>Delete</button>
                                         </div>
                                       ) : (
-                                        <span className="text-[11px] text-inkmuted">
+                                        <span className="font-mono text-[11px] text-inkmuted">
                                           {note.uploaded_by_name || "—"}
                                         </span>
                                       )}
@@ -383,7 +402,7 @@ export function NotesPage() {
                         );
                       })}
                     </div>
-                  </div>
+                  </section>
                 );
               })}
             </div>

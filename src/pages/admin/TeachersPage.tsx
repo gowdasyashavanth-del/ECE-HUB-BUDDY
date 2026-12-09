@@ -124,27 +124,38 @@ export function TeachersPage() {
   }
 
   return (
-    <div>
-      <PageHeader title="Teachers" subtitle="Manage teacher accounts. Assignments are managed separately." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Teachers"
+          subtitle="Manage teacher accounts. Assignments are managed separately."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Faculty Directory
+            </span>
+          }
+        />
+      </div>
 
-      <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
         <p className="mb-2 font-display text-sm font-semibold text-ink">Promote an existing user to Teacher</p>
         <p className="mb-3 text-xs text-inkmuted">
           Search by email for a user who has already signed in to the platform, then promote them.
           To invite someone who has never signed in, they need to create an account first — a direct
           email-invite flow isn't available yet (it requires a server-side function, not built in this phase).
         </p>
-        <form onSubmit={handleSearch} className="flex gap-2">
+        <form onSubmit={handleSearch} className="flex flex-wrap gap-2">
           <input
             value={searchEmail}
             onChange={(e) => setSearchEmail(e.target.value)}
             placeholder="Search by email…"
-            className="flex-1 rounded-md border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
+            className="min-w-[200px] flex-1 rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none"
           />
           <button
             type="submit"
             disabled={searching}
-            className="rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark disabled:opacity-60"
+            className="rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark disabled:opacity-60"
           >
             {searching ? "Searching…" : "Search"}
           </button>
@@ -156,14 +167,14 @@ export function TeachersPage() {
           <div className="mt-3 space-y-2">
             {searchResults.length === 0 && <p className="text-sm text-inkmuted">No matching users found.</p>}
             {searchResults.map((u) => (
-              <div key={u.id} className="flex items-center justify-between rounded-md border border-line px-3 py-2">
+              <div key={u.id} className="glass-card flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5">
                 <div>
                   <p className="text-sm text-ink">{u.full_name || "(no name)"} — {u.email}</p>
                   <p className="font-mono text-xs capitalize text-inkmuted">current role: {u.role}</p>
                 </div>
                 <button
                   onClick={() => handlePromote(u)}
-                  className="rounded-md border border-line px-3 py-1.5 text-xs font-medium text-ink hover:border-copper hover:text-copper-dark"
+                  className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark"
                 >
                   Promote to Teacher
                 </button>
@@ -174,7 +185,7 @@ export function TeachersPage() {
       </div>
 
       {actionError && (
-        <div className="mb-4">
+        <div>
           <ErrorState message={actionError} onRetry={() => setActionError(null)} />
         </div>
       )}
@@ -186,10 +197,10 @@ export function TeachersPage() {
       )}
 
       {!error && teachers !== null && teachers.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+        <div className="glass-surface overflow-x-auto rounded-2xl">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-paper">
+              <tr className="border-b border-line bg-paper/60">
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Name</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Email</th>
                 <th className="px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-wide text-inkmuted">Phone</th>

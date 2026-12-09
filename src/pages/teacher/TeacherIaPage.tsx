@@ -284,31 +284,43 @@ export function TeacherIaPage() {
   const noScopeAtAll = mySections.length === 0 && classSections.length === 0;
 
   return (
-    <div>
-      <PageHeader title="IA Marks" subtitle="Only sections and subjects you're assigned to." />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="IA Marks"
+          subtitle="Only sections and subjects you're assigned to."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              IA Grading
+            </span>
+          }
+        />
+      </div>
 
       {noScopeAtAll ? (
         <EmptyState title="No sections assigned yet" message="Your Super Admin hasn't assigned you to teach any subject or class yet." />
       ) : (
         <>
-          {classSections.length > 0 && (
-            <div className="mb-4 flex gap-2">
-              <button
-                onClick={() => { setMode("subject"); setSectionId(""); setSubjectId(""); }}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${mode === "subject" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}
-              >
-                My Subject IA
-              </button>
-              <button
-                onClick={() => { setMode("class"); setSectionId(""); setSubjectId(""); }}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${mode === "class" ? "bg-copper text-oncopper" : "border border-line text-ink"}`}
-              >
-                My Class (as Class Teacher)
-              </button>
-            </div>
-          )}
+          <div className="glass-surface space-y-3 rounded-2xl p-4">
+            {classSections.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => { setMode("subject"); setSectionId(""); setSubjectId(""); }}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${mode === "subject" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}
+                >
+                  My Subject IA
+                </button>
+                <button
+                  onClick={() => { setMode("class"); setSectionId(""); setSubjectId(""); }}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${mode === "class" ? "bg-copper text-oncopper" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}
+                >
+                  My Class (as Class Teacher)
+                </button>
+              </div>
+            )}
 
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
             <select value={sectionId} onChange={(e) => { setSectionId(e.target.value); setSubjectId(""); }} className={selectCls}>
               <option value="">Section</option>
               {(mode === "subject" ? uniqueSectionOptions : classSections).map((s) => (
@@ -332,6 +344,7 @@ export function TeacherIaPage() {
                 </button>
               ))}
             </div>
+          </div>
           </div>
 
           {!sectionId || (mode === "subject" && !subjectId) ? (
@@ -368,7 +381,7 @@ export function TeacherIaPage() {
   );
 }
 
-const selectCls = "rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink";
+const selectCls = "rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none";
 
 function SubjectRoster({
   students,

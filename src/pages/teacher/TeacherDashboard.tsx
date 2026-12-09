@@ -112,42 +112,50 @@ export function TeacherDashboard() {
   if (!profile) return null;
 
   return (
-    <div>
-      <PageHeader
-        title={`Welcome, ${profile.full_name || profile.email}`}
-        subtitle="Your assigned academic areas. You only see and manage what's assigned to you here."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title={`Welcome, ${profile.full_name || profile.email}`}
+          subtitle="Your assigned academic areas. You only see and manage what's assigned to you here."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Faculty Portal
+            </span>
+          }
+        />
+      </div>
 
       {error && <ErrorState message={error} onRetry={() => window.location.reload()} />}
 
       {!error && (
         <>
           {classSections.length > 0 && (
-            <div className="mb-6">
-              <p className="mb-2 font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Class Teacher</p>
+            <section className="glass-surface rounded-2xl p-4 sm:p-5">
+              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-inkmuted">Class Teacher</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {classSections.map((cs) => (
-                  <div key={cs.section_id} className="rounded-lg border border-copper/40 bg-copper-light/30 p-4">
-                    <p className="font-body text-sm font-semibold text-ink">Section {cs.name}</p>
-                    <p className="text-xs text-inkmuted">{cs.breadcrumb}</p>
+                  <div key={cs.section_id} className="glass-card rounded-2xl border-copper/35 bg-copper-light/25 p-4">
+                    <p className="font-display text-sm font-semibold text-ink">Section {cs.name}</p>
+                    <p className="mt-0.5 font-mono text-xs text-inkmuted">{cs.breadcrumb}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Link to="/teacher/attendance" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Class Attendance</Link>
-                      <Link to="/teacher/ia" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Class IA</Link>
-                      <Link to="/teacher/my-students" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Students</Link>
-                      <Link to="/teacher/cr" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">CR1 / CR2</Link>
-                      <Link to="/teacher/lab-batches" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Lab Batches</Link>
-                      <Link to="/teacher/timetable" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Timetable</Link>
-                      <Link to="/teacher/announcements" className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink hover:border-copper">Announcements</Link>
+                      <Link to="/teacher/attendance" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Class Attendance</Link>
+                      <Link to="/teacher/ia" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Class IA</Link>
+                      <Link to="/teacher/my-students" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Students</Link>
+                      <Link to="/teacher/cr" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">CR1 / CR2</Link>
+                      <Link to="/teacher/lab-batches" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Lab Batches</Link>
+                      <Link to="/teacher/timetable" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Timetable</Link>
+                      <Link to="/teacher/announcements" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Announcements</Link>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
-          <div className="mb-6">
-            <div className="mb-2 flex items-center justify-between">
-              <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">
+          <section className="glass-surface rounded-2xl p-4 sm:p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-inkmuted">
                 Today's Classes ({DAY_SHORT[todayDayOfWeek()]})
               </p>
               <Link to="/teacher/timetable" className="text-xs font-medium text-copper-dark hover:underline">Full Timetable →</Link>
@@ -157,95 +165,97 @@ export function TeacherDashboard() {
             ) : todayEntries.length === 0 ? (
               <EmptyState title="No classes scheduled for today." message="" />
             ) : (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {todayEntries.map((e) => {
                   const isMine = e.teacher_id === profile.id;
                   return (
-                    <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-panel px-3 py-2 text-sm">
+                    <div key={e.id} className="glass-card flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm">
                       <span className="font-mono text-xs text-inkmuted">{formatTimeRange12(e.start_time, e.end_time)}</span>
                       <span className={isMine ? "font-medium text-ink" : "text-inkmuted"}>
                         {e.block_type === "break" ? (e.label || "Break") : (subjectNames[e.subject_id ?? ""] ?? e.label ?? "—")}
                       </span>
-                      <span className="text-xs text-inkmuted">Section {sectionNames[e.section_id] ?? "—"}{e.room ? ` · ${e.room}` : ""}</span>
+                      <span className="font-mono text-xs text-inkmuted">Section {sectionNames[e.section_id] ?? "—"}{e.room ? ` · ${e.room}` : ""}</span>
                     </div>
                   );
                 })}
               </div>
             )}
-          </div>
+          </section>
 
-          <div className="mb-6 flex flex-wrap gap-2">
-            <Link to="/teacher/attendance" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Attendance</Link>
-            <Link to="/teacher/ia" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">IA Marks</Link>
-            <Link to="/teacher/content" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Content</Link>
-            <Link to="/teacher/formulas" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Formulas</Link>
-            <Link to="/teacher/questions" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Questions</Link>
-            <Link to="/teacher/tests" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Tests</Link>
-            <Link to="/teacher/students" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Student Performance</Link>
-            <Link to="/teacher/announcements" className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper">Announcements</Link>
+          <div className="glass-surface flex flex-wrap gap-2 rounded-2xl p-3.5">
+            <Link to="/teacher/attendance" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Attendance</Link>
+            <Link to="/teacher/ia" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">IA Marks</Link>
+            <Link to="/teacher/content" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Content</Link>
+            <Link to="/teacher/formulas" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Formulas</Link>
+            <Link to="/teacher/questions" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Questions</Link>
+            <Link to="/teacher/tests" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Tests</Link>
+            <Link to="/teacher/students" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Student Performance</Link>
+            <Link to="/teacher/announcements" className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark">Announcements</Link>
           </div>
 
           {announcements !== null && announcements.length > 0 && (
-            <div className="mb-6">
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">Announcements</p>
+            <section className="glass-surface rounded-2xl p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-inkmuted">Announcements</p>
                 <Link to="/teacher/announcements" className="text-xs font-medium text-copper-dark hover:underline">View All →</Link>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {announcements.map((a) => (
-                  <div key={a.id} className="flex items-center justify-between rounded-md border border-line bg-panel px-3 py-2 text-sm">
-                    <span className="text-ink">{a.title}</span>
-                    <span className="font-mono text-[10px] text-inkmuted">{new Date(a.created_at).toLocaleDateString()}</span>
+                  <div key={a.id} className="glass-card flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm">
+                    <span className="min-w-0 truncate text-ink">{a.title}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-inkmuted">{new Date(a.created_at).toLocaleDateString()}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
-          <p className="mb-3 font-display text-sm font-semibold uppercase tracking-wide text-inkmuted">My Subjects</p>
+          <section className="glass-surface rounded-2xl p-4 sm:p-5">
+            <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-inkmuted">My Subjects</p>
 
-          {assignments === null && <LoadingState label="Loading your assignments…" />}
+            {assignments === null && <LoadingState label="Loading your assignments…" />}
 
-          {assignments !== null && assignments.length === 0 && (
-            <EmptyState
-              title="No subjects assigned yet"
-              message="Your Super Admin hasn't assigned you to any subject/section yet. Once they do, your classes will appear here — you'll only ever see content for what you're assigned to."
-            />
-          )}
+            {assignments !== null && assignments.length === 0 && (
+              <EmptyState
+                title="No subjects assigned yet"
+                message="Your Super Admin hasn't assigned you to any subject/section yet. Once they do, your classes will appear here — you'll only ever see content for what you're assigned to."
+              />
+            )}
 
-          {assignments !== null && assignments.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {assignments.map((a) => {
-                const section = first(a.sections);
-                const sem = section ? first(section.semesters) : null;
-                const prog = sem ? first(sem.programs) : null;
-                const reg = prog ? first(prog.regulations) : null;
-                const year = section ? first(section.academic_years) : null;
-                return (
-                  <Link
-                    key={a.id}
-                    to={`/teacher/assignments/${a.id}`}
-                    className="group block rounded-lg border border-line bg-panel px-4 py-3 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
-                    aria-label={`Open ${a.subjects?.name ?? "assigned subject"}`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-body text-sm font-semibold text-ink">{a.subjects?.name ?? "Untitled subject"}</p>
-                        <p className="mt-1 font-mono text-xs text-inkmuted">{a.subjects?.code ?? "No code"}</p>
-                        <p className="mt-2 text-xs text-inkmuted">
-                          {prog?.name ?? "—"} · {reg?.name ?? "—"} · {year?.name ?? "—"}
-                        </p>
-                        <p className="text-xs text-inkmuted">
-                          Semester {sem?.number ?? "—"} · Section {section?.name ?? "—"}
-                        </p>
+            {assignments !== null && assignments.length > 0 && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {assignments.map((a) => {
+                  const section = first(a.sections);
+                  const sem = section ? first(section.semesters) : null;
+                  const prog = sem ? first(sem.programs) : null;
+                  const reg = prog ? first(prog.regulations) : null;
+                  const year = section ? first(section.academic_years) : null;
+                  return (
+                    <Link
+                      key={a.id}
+                      to={`/teacher/assignments/${a.id}`}
+                      className="glass-card group block rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-copper/50"
+                      aria-label={`Open ${a.subjects?.name ?? "assigned subject"}`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-display text-base font-semibold text-ink">{a.subjects?.name ?? "Untitled subject"}</p>
+                          <p className="mt-1 font-mono text-xs text-copper-dark">{a.subjects?.code ?? "No code"}</p>
+                          <p className="mt-2 text-xs text-inkmuted">
+                            {prog?.name ?? "—"} · {reg?.name ?? "—"} · {year?.name ?? "—"}
+                          </p>
+                          <p className="text-xs text-inkmuted">
+                            Semester {sem?.number ?? "—"} · Section {section?.name ?? "—"}
+                          </p>
+                        </div>
+                        <span className="mt-1 text-lg text-inkmuted transition group-hover:translate-x-0.5 group-hover:text-copper-dark" aria-hidden="true">→</span>
                       </div>
-                      <span className="mt-1 text-lg text-inkmuted transition group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">→</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </section>
         </>
       )}
     </div>

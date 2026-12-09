@@ -181,11 +181,19 @@ export function LabBatchesPage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Lab Batches"
-        subtitle="Create batches per section, then assign each student to at most one current batch. Changing a batch preserves history."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Lab Batches"
+          subtitle="Create batches per section, then assign each student to at most one current batch. Changing a batch preserves history."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-trace/30 bg-trace-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-trace-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-trace" aria-hidden="true" />
+              Lab Operations
+            </span>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading sections…" />}
@@ -200,9 +208,9 @@ export function LabBatchesPage() {
             const sectionBatches = batchesBySection.get(s.id) ?? [];
             const students = studentsBySection[s.id] ?? [];
             return (
-              <div key={s.id} className="rounded-lg border border-line bg-panel p-4">
+              <div key={s.id} className="glass-surface rounded-2xl p-4 sm:p-5">
                 <p className="font-display text-sm font-semibold text-ink">Section {s.name}</p>
-                <p className="mb-3 text-xs text-inkmuted">{s.breadcrumb}</p>
+                <p className="mb-3 font-mono text-xs text-inkmuted">{s.breadcrumb}</p>
 
                 {sectionError[s.id] && (
                   <p className="mb-3 rounded-md bg-danger/5 px-3 py-2 text-sm text-danger" role="alert">{sectionError[s.id]}</p>
@@ -242,16 +250,16 @@ export function LabBatchesPage() {
                       ))}
                     </div>
                   )}
-                  <div className="mt-2 flex gap-2">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     <input
                       value={newBatchName[s.id] ?? ""}
                       onChange={(e) => setNewBatchName((p) => ({ ...p, [s.id]: e.target.value }))}
                       placeholder="New batch name (e.g. A1)"
-                      className="w-48 rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-ink"
+                      className="w-48 rounded-xl border border-line bg-field px-3 py-1.5 text-sm text-ink focus:border-copper focus:outline-none"
                     />
                     <button
                       onClick={() => handleCreateBatch(s.id)}
-                      className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-copper"
+                      className="rounded-xl border border-line bg-paper/70 px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-copper hover:text-copper-dark"
                     >
                       + Add batch
                     </button>

@@ -56,7 +56,7 @@ function windowFor(view: View, cursor: Date, now: Date): { from: Date; to: Date 
   }
 }
 
-const selectCls = "rounded-md border border-line bg-panel px-2.5 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
+const selectCls = "rounded-xl border border-line bg-field px-2.5 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-copper";
 
 export function PlannerPage({ role }: { role: UserRole }) {
   const { profile } = useAuth();
@@ -249,53 +249,54 @@ export function PlannerPage({ role }: { role: UserRole }) {
     : "Plan and manage academic events across the whole academic structure.";
 
   return (
-    <div>
-      <PageHeader
-        title="Academic Planner"
-        subtitle={subtitle}
-        action={
-          canCreate ? (
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Academic Planner"
+          subtitle={subtitle}
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Schedule &amp; Deadlines
+            </span>
+          }
+          action={
+            canCreate ? (
+              <button
+                onClick={() => { setEditing(null); setFormOpen(true); }}
+                className="shrink-0 rounded-xl bg-copper px-4 py-2 text-sm font-medium text-oncopper transition-colors hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+              >
+                + Create Event
+              </button>
+            ) : undefined
+          }
+        />
+
+        {/* View switcher */}
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Planner view">
+          {VIEWS.map((v) => (
             <button
-              onClick={() => { setEditing(null); setFormOpen(true); }}
-              className="shrink-0 rounded-md bg-copper px-4 py-2 text-sm font-medium text-oncopper hover:bg-copper-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+              key={v.key}
+              role="tab"
+              aria-selected={view === v.key}
+              onClick={() => { setView(v.key); setSelectedDay(null); }}
+              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${view === v.key ? "bg-copper text-oncopper shadow-sm" : "border border-line bg-paper/70 text-ink hover:border-copper"}`}
             >
-              + Create Event
+              {v.label}
             </button>
-          ) : undefined
-        }
-      />
+          ))}
+          {(view === "month" || view === "week") && (
+            <div className="ml-auto flex items-center gap-1.5">
+              <button onClick={() => shift(-1)} aria-label="Previous" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1.5 text-sm text-ink hover:border-copper">‹</button>
+              <button onClick={() => { setCursor(new Date()); setSelectedDay(null); }} className="rounded-xl border border-line bg-paper/70 px-2.5 py-1.5 text-sm text-ink hover:border-copper">Today</button>
+              <button onClick={() => shift(1)} aria-label="Next" className="rounded-xl border border-line bg-paper/70 px-2.5 py-1.5 text-sm text-ink hover:border-copper">›</button>
+            </div>
+          )}
+        </div>
+        {periodLabel && <p className="mt-3 font-display text-base font-semibold text-ink">{periodLabel}</p>}
 
-      {role === "teacher" && teacherOptions !== null && teacherOptions.length === 0 && (
-        <p className="mb-4 rounded-md border border-line bg-panel px-3 py-2 text-sm text-inkmuted">
-          You can create planner events once an admin assigns you a subject and section.
-        </p>
-      )}
-
-      {/* View switcher */}
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label="Planner view">
-        {VIEWS.map((v) => (
-          <button
-            key={v.key}
-            role="tab"
-            aria-selected={view === v.key}
-            onClick={() => { setView(v.key); setSelectedDay(null); }}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${view === v.key ? "bg-copper text-oncopper" : "border border-line text-ink hover:border-copper"}`}
-          >
-            {v.label}
-          </button>
-        ))}
-        {(view === "month" || view === "week") && (
-          <div className="ml-auto flex items-center gap-1.5">
-            <button onClick={() => shift(-1)} aria-label="Previous" className="rounded-md border border-line px-2.5 py-1.5 text-sm text-ink hover:border-copper">‹</button>
-            <button onClick={() => { setCursor(new Date()); setSelectedDay(null); }} className="rounded-md border border-line px-2.5 py-1.5 text-sm text-ink hover:border-copper">Today</button>
-            <button onClick={() => shift(1)} aria-label="Next" className="rounded-md border border-line px-2.5 py-1.5 text-sm text-ink hover:border-copper">›</button>
-          </div>
-        )}
-      </div>
-      {periodLabel && <p className="mb-3 font-display text-base font-semibold text-ink">{periodLabel}</p>}
-
-      {/* Filters */}
-      <div className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        {/* Filters */}
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <input
           type="search"
           value={search}
@@ -340,6 +341,13 @@ export function PlannerPage({ role }: { role: UserRole }) {
           </button>
         )}
       </div>
+      </div>
+
+      {role === "teacher" && teacherOptions !== null && teacherOptions.length === 0 && (
+        <p className="glass-card rounded-2xl px-4 py-2.5 text-sm text-inkmuted">
+          You can create planner events once an admin assigns you a subject and section.
+        </p>
+      )}
 
       {loading && <LoadingState label="Loading planner…" />}
       {!loading && error && <ErrorState message={error} onRetry={reload} />}

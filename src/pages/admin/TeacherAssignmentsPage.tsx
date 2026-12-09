@@ -230,14 +230,22 @@ export function TeacherAssignmentsPage() {
     await loadAll();
   }
 
-  const selectClass = "mt-1 w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
+  const selectClass = "mt-1 w-full rounded-xl border border-line bg-field px-3 py-2 text-sm text-ink focus:border-copper focus:outline-none disabled:bg-paper disabled:text-inkmuted";
 
   return (
-    <div>
-      <PageHeader
-        title="Teacher Assignments"
-        subtitle="Assign a teacher to a specific Academic Year → Regulation → Program → Semester → Section → Subject. Teacher access is scoped exactly to these assignments — nothing more."
-      />
+    <div className="space-y-4 pb-6">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5">
+        <PageHeader
+          title="Teacher Assignments"
+          subtitle="Assign a teacher to a specific Academic Year → Regulation → Program → Semester → Section → Subject. Teacher access is scoped exactly to these assignments — nothing more."
+          badge={
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper-light/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-copper-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
+              Faculty Allocation
+            </span>
+          }
+        />
+      </div>
 
       {loadError && <ErrorState message={loadError} onRetry={loadAll} />}
       {loading && !loadError && <LoadingState label="Loading assignment data…" />}
@@ -251,7 +259,7 @@ export function TeacherAssignmentsPage() {
 
       {!loading && !loadError && teachers.length > 0 && years.length > 0 && (
         <>
-          <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+          <div className="glass-surface rounded-2xl p-4 sm:p-5">
             <p className="mb-3 font-display text-sm font-semibold text-ink">All current assignments</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               <select value={filterYearId} onChange={(e) => { setFilterYearId(e.target.value); setFilterSemId(""); setFilterSectionId(""); setFilterSubjectId(""); }} className={selectClass}>
@@ -391,7 +399,7 @@ export function TeacherAssignmentsPage() {
             )}
           </div>
 
-          <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+          <div className="glass-surface rounded-2xl p-4 sm:p-5">
             <p className="mb-3 font-display text-sm font-semibold text-ink">Assign a teacher</p>
             <label className="block text-xs font-medium text-inkmuted">Teacher</label>
             <select value={teacherId} onChange={(e) => setTeacherId(e.target.value)} className={selectClass}>
@@ -404,7 +412,7 @@ export function TeacherAssignmentsPage() {
 
           {teacherId && (
             <>
-              <div className="mb-6 rounded-lg border border-line bg-panel p-4">
+              <div className="glass-surface rounded-2xl p-4 sm:p-5">
                 <p className="mb-3 font-display text-sm font-semibold text-ink">Add assignment</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
